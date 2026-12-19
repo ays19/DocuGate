@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 854" width="1600" height="854" style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background:#FFFFFF;">
+<defs>
+  <pattern id="visio-grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M 24 0 L 0 0 0 24" fill="none" stroke="#F1F5F9" stroke-width="1"/></pattern>
+  <marker id="visio-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/></marker>
+</defs>
+<rect x="0" y="0" width="1600" height="854" fill="url(#visio-grid)"/>
+<rect x="20" y="20" width="1560" height="44" fill="#0F4C64"/>
+<text x="36" y="48" font-size="16" font-weight="700" fill="#FFFFFF">DocuGate — To-Be Process (Part 2 of 2): Atomic 4-Step Saga Execution, AI CV, Idempotent Recovery &amp; Archival</text>
+<rect x="20" y="64" width="48" height="34" fill="#0F4C64" stroke="#FFFFFF" stroke-width="0.8"/>
+<rect x="68.0" y="64" width="530.7" height="34" fill="#165D78" stroke="#FFFFFF" stroke-width="0.8"/>
+<text x="333.4" y="86" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">4. Step 1 &amp; Step 2 (CoreLedger SOAP + AI CV)</text>
+<rect x="598.7" y="64" width="510.7" height="34" fill="#165D78" stroke="#FFFFFF" stroke-width="0.8"/>
+<text x="854.0" y="86" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">5. Step 3 &amp; Step 4 (RegClear UI + VaultDMS API)</text>
+<line x1="598.7" y1="98" x2="598.7" y2="728" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="6 5"/>
+<rect x="1109.4" y="64" width="470.6" height="34" fill="#165D78" stroke="#FFFFFF" stroke-width="0.8"/>
+<text x="1344.7" y="86" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">6. Saga Recovery, Batch Notify &amp; QA</text>
+<line x1="1109.4" y1="98" x2="1109.4" y2="728" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="6 5"/>
+<rect x="20" y="98" width="48" height="145" fill="#0F4C64" stroke="#FFFFFF" stroke-width="0.8"/>
+<rect x="68" y="98" width="1512" height="145" fill="none" stroke="#1E293B" stroke-width="1.2"/>
+<g transform="rotate(-90 44.0 170.5)">
+  <text x="44.0" y="167.8" font-size="10.6" font-weight="700" fill="#FFFFFF" text-anchor="middle">Supervisor / QA</text>
+  <text x="44.0" y="180.8" font-size="10.6" font-weight="700" fill="#FFFFFF" text-anchor="middle">(React / Selenium)</text>
+</g>
+<rect x="20" y="243" width="48" height="165" fill="#0F4C64" stroke="#FFFFFF" stroke-width="0.8"/>
+<rect x="68" y="243" width="1512" height="165" fill="none" stroke="#1E293B" stroke-width="1.2"/>
+<g transform="rotate(-90 44.0 325.5)">
+  <text x="44.0" y="322.8" font-size="10.6" font-weight="700" fill="#FFFFFF" text-anchor="middle">UiPath Performer</text>
+  <text x="44.0" y="335.8" font-size="10.6" font-weight="700" fill="#FFFFFF" text-anchor="middle">(REFramework + C#)</text>
+</g>
+<rect x="20" y="408" width="48" height="165" fill="#0F4C64" stroke="#FFFFFF" stroke-width="0.8"/>
+<rect x="68" y="408" width="1512" height="165" fill="none" stroke="#1E293B" stroke-width="1.2"/>
+<g transform="rotate(-90 44.0 490.5)">
+  <text x="44.0" y="487.8" font-size="10.6" font-weight="700" fill="#FFFFFF" text-anchor="middle">CoreLedger SOAP &amp;</text>
+  <text x="44.0" y="500.8" font-size="10.6" font-weight="700" fill="#FFFFFF" text-anchor="middle">Legacy Canvas (CV)</text>
+</g>
+<rect x="20" y="573" width="48" height="155" fill="#0F4C64" stroke="#FFFFFF" stroke-width="0.8"/>
+<rect x="68" y="573" width="1512" height="155" fill="none" stroke="#1E293B" stroke-width="1.2"/>
+<g transform="rotate(-90 44.0 650.5)">
+  <text x="44.0" y="647.8" font-size="10.6" font-weight="700" fill="#FFFFFF" text-anchor="middle">RegClear Portal &amp;</text>
+  <text x="44.0" y="660.8" font-size="10.6" font-weight="700" fill="#FFFFFF" text-anchor="middle">VaultDMS REST API</text>
+</g>
+<polygon points="81.0,294.0 169.0,294.0 169.0,336.16 125,356.0 81.0,336.16" fill="#E6F0F5" stroke="#165D78" stroke-width="1.5"/>
+<text x="125" y="317.6" font-size="11" font-weight="700" fill="#0F172A" text-anchor="middle">From Part 1</text>
+<text x="125" y="332.1" font-size="11" font-weight="700" fill="#0F172A" text-anchor="middle">(Queue)</text>
+<rect x="192.5" y="287.0" width="165" height="76" rx="2" fill="#E6F0F5" stroke="#165D78" stroke-width="1.5"/>
+<text x="275" y="314.4" font-size="11.2" fill="#0F172A" text-anchor="middle">Fetch Queue Item;</text>
+<text x="275" y="328.9" font-size="11.2" fill="#0F172A" text-anchor="middle">read Saga Checkpoints</text>
+<text x="275" y="343.4" font-size="11.2" fill="#0F172A" text-anchor="middle">from Django (skip DONE)</text>
+<polyline points="169,325 192,325" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#visio-arr)"/>
+<rect x="187.5" y="452.0" width="175" height="76" fill="#E6F0F5" stroke="#165D78" stroke-width="1.5"/>
+<line x1="199.5" y1="452.0" x2="199.5" y2="528.0" stroke="#165D78" stroke-width="1.4"/>
+<line x1="350.5" y1="452.0" x2="350.5" y2="528.0" stroke="#165D78" stroke-width="1.4"/>
+<text x="275" y="479.4" font-size="11.0" fill="#0F172A" text-anchor="middle">Step 1: CoreLedger SOAP</text>
+<text x="275" y="493.9" font-size="11.0" fill="#0F172A" text-anchor="middle">LINQ-to-XML Mutator</text>
+<text x="275" y="508.4" font-size="11.0" fill="#0F172A" text-anchor="middle">(Auto-Reopen CL-CLOSED-97)</text>
+<polyline points="275,363 275,452" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#visio-arr)"/>
+<rect x="405.0" y="452.0" width="180" height="76" fill="#E6F0F5" stroke="#165D78" stroke-width="1.5"/>
+<line x1="417.0" y1="452.0" x2="417.0" y2="528.0" stroke="#165D78" stroke-width="1.4"/>
+<line x1="573.0" y1="452.0" x2="573.0" y2="528.0" stroke="#165D78" stroke-width="1.4"/>
+<text x="495" y="479.4" font-size="11.0" fill="#0F172A" text-anchor="middle">Step 2: Financing API +</text>
+<text x="495" y="493.9" font-size="11.0" fill="#0F172A" text-anchor="middle">AI Computer Vision click</text>
+<text x="495" y="508.4" font-size="11.0" fill="#0F172A" text-anchor="middle">on HTML5 Canvas Terminal</text>
+<polyline points="362,490 405,490" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#visio-arr)"/>
+<polygon points="685,282.0 750.0,325 685,368.0 620.0,325" fill="#FCEAEA" stroke="#C95B5B" stroke-width="1.5" stroke-dasharray="6 3"/>
+<text x="685" y="321.5" font-size="10.8" fill="#0F172A" text-anchor="middle">Any Saga step</text>
+<text x="685" y="336.0" font-size="10.8" fill="#0F172A" text-anchor="middle">failed?</text>
+<polyline points="495,452 495,325 620,325" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#visio-arr)"/>
+<rect x="587.5" y="135.0" width="195" height="70" rx="2" fill="#FDF2DC" stroke="#B47B1B" stroke-width="1.5"/>
+<text x="685" y="159.4" font-size="11.2" fill="#0F172A" text-anchor="middle">PARTIAL_FAILURE:</text>
+<text x="685" y="173.9" font-size="11.2" fill="#0F172A" text-anchor="middle">Inspect [REDACTED] XML;</text>
+<text x="685" y="188.4" font-size="11.2" fill="#0F172A" text-anchor="middle">click 'Resume from Step N'</text>
+<polyline points="685,282 685,205" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#visio-arr)"/>
+<text x="693" y="252" font-size="10.5" font-weight="700" fill="#0F172A">Yes (Recoverable)</text>
+<polyline points="587,170 275,170 275,287" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#visio-arr)"/>
+<text x="365" y="162" font-size="10.5" font-weight="700" fill="#0F172A">Idempotent Resume</text>
+<rect x="762.5" y="612.0" width="185" height="76" fill="#E6F0F5" stroke="#165D78" stroke-width="1.5"/>
+<line x1="774.5" y1="612.0" x2="774.5" y2="688.0" stroke="#165D78" stroke-width="1.4"/>
+<line x1="935.5" y1="612.0" x2="935.5" y2="688.0" stroke="#165D78" stroke-width="1.4"/>
+<text x="855" y="639.4" font-size="11.0" fill="#0F172A" text-anchor="middle">Step 3: RegClear Portal</text>
+<text x="855" y="653.9" font-size="11.0" fill="#0F172A" text-anchor="middle">(YY04 Pad · Paid==0 Guard</text>
+<text x="855" y="668.4" font-size="11.0" fill="#0F172A" text-anchor="middle">0-Retry Auth Lockout)</text>
+<polyline points="750,325 855,325 855,612" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#visio-arr)"/>
+<text x="760" y="316" font-size="10.5" font-weight="700" fill="#0F172A">No</text>
+<rect x="990.0" y="612.0" width="180" height="76" fill="#E6F0F5" stroke="#165D78" stroke-width="1.5"/>
+<line x1="1002.0" y1="612.0" x2="1002.0" y2="688.0" stroke="#165D78" stroke-width="1.4"/>
+<line x1="1158.0" y1="612.0" x2="1158.0" y2="688.0" stroke="#165D78" stroke-width="1.4"/>
+<text x="1080" y="639.4" font-size="11.0" fill="#0F172A" text-anchor="middle">Step 4: VaultDMS API</text>
+<text x="1080" y="653.9" font-size="11.0" fill="#0F172A" text-anchor="middle">Upload Bundle + Version</text>
+<text x="1080" y="668.4" font-size="11.0" fill="#0F172A" text-anchor="middle">(Composite Uniqueness)</text>
+<polyline points="947,650 990,650" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#visio-arr)"/>
+<rect x="1177.5" y="287.0" width="175" height="76" rx="2" fill="#E6F0F5" stroke="#165D78" stroke-width="1.5"/>
+<text x="1265" y="307.2" font-size="11.2" fill="#0F172A" text-anchor="middle">Checkpoint Step 4 DONE;</text>
+<text x="1265" y="321.7" font-size="11.2" fill="#0F172A" text-anchor="middle">Case -&gt; SETTLED_AND_</text>
+<text x="1265" y="336.2" font-size="11.2" fill="#0F172A" text-anchor="middle">ARCHIVED; n8n 5-item</text>
+<text x="1265" y="350.7" font-size="11.2" fill="#0F172A" text-anchor="middle">Data-Table Batch Alert</text>
+<polyline points="1080,612 1080,325 1177,325" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#visio-arr)"/>
+<rect x="1172.5" y="136.0" width="185" height="68" rx="2" fill="#E6F0F5" stroke="#165D78" stroke-width="1.5"/>
+<text x="1265" y="159.4" font-size="11.2" fill="#0F172A" text-anchor="middle">Selenium POM + Allure:</text>
+<text x="1265" y="173.9" font-size="11.2" fill="#0F172A" text-anchor="middle">Verify Zero localStorage,</text>
+<text x="1265" y="188.4" font-size="11.2" fill="#0F172A" text-anchor="middle">Receipt, VaultDMS &amp; CV</text>
+<polyline points="1265,287 1265,204" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#visio-arr)"/>
+<rect x="1441.0" y="147.0" width="108" height="46" rx="23.0" ry="23.0" fill="#FDF2DC" stroke="#B47B1B" stroke-width="1.6"/>
+<text x="1495" y="166.8" font-size="11.5" font-weight="700" fill="#0F172A" text-anchor="middle">End</text>
+<text x="1495" y="181.3" font-size="11.5" font-weight="700" fill="#0F172A" text-anchor="middle">(Audited)</text>
+<polyline points="1357,170 1441,170" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#visio-arr)"/>
+<line x1="1360.0" y1="542" x2="1080" y2="612" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="5 4"/>
+<rect x="1195" y="434" width="330" height="108" fill="#FEFCE8" stroke="#A18B15" stroke-width="1.3"/>
+<text x="1205" y="452" font-size="11" font-weight="700" fill="#713F12">Rule 2 — XML &amp; Regulatory Standards</text>
+<text x="1205" y="468" font-size="10.2" fill="#1E293B">• LINQ-to-XML increments VERNO &amp; LATEVNSEQNO</text>
+<text x="1205" y="482" font-size="10.2" fill="#1E293B">• PROFIT_SHARING strips &lt;OINT&gt;/&lt;PINT&gt; tags</text>
+<text x="1205" y="496" font-size="10.2" fill="#1E293B">• YY04 + 4 digits -&gt; zero-pad to 5 digits</text>
+<text x="1205" y="510" font-size="10.2" fill="#1E293B">• All SOAP passwords scrubbed to [REDACTED]</text>
+<rect x="20" y="742" width="1560" height="92" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1"/>
+<rect x="36" y="757" width="50" height="22" rx="11" fill="#FDF2DC" stroke="#B47B1B" stroke-width="1.4"/>
+<text x="94" y="772" font-size="10.2" fill="#0F172A">Start / End</text>
+<rect x="175" y="757" width="48" height="22" fill="#E6F0F5" stroke="#165D78" stroke-width="1.4"/>
+<text x="231" y="772" font-size="10.2" fill="#0F172A">Automated step (Bot / API)</text>
+<rect x="400" y="757" width="48" height="22" fill="#FDF2DC" stroke="#B47B1B" stroke-width="1.4"/>
+<text x="456" y="772" font-size="10.2" fill="#0F172A">Manual step (Business user)</text>
+<rect x="632" y="757" width="48" height="22" fill="#E6F0F5" stroke="#165D78" stroke-width="1.4"/>
+<line x1="640" y1="757" x2="640" y2="779" stroke="#165D78" stroke-width="1.2"/>
+<line x1="672" y1="757" x2="672" y2="779" stroke="#165D78" stroke-width="1.2"/>
+<text x="688" y="772" font-size="10.2" fill="#0F172A">Sub-process</text>
+<polygon points="802,755 828,768 802,781 776,768" fill="#E6F0F5" stroke="#165D78" stroke-width="1.4"/>
+<text x="836" y="772" font-size="10.2" fill="#0F172A">Decision</text>
+<rect x="910" y="757" width="48" height="22" fill="#FCEAEA" stroke="#C95B5B" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="966" y="772" font-size="10.2" fill="#0F172A">Security / Risk Gate</text>
+<rect x="1102" y="757" width="48" height="22" fill="#FEFCE8" stroke="#A18B15" stroke-width="1.4"/>
+<text x="1158" y="772" font-size="10.2" fill="#0F172A">Business rule / table</text>
+<polygon points="1296,757 1332,757 1332,772 1314,781 1296,772" fill="#E6F0F5" stroke="#165D78" stroke-width="1.4"/>
+<text x="1340" y="772" font-size="10.2" fill="#0F172A">Page hand-off</text>
+<circle cx="1450" cy="768" r="11" fill="#E6F0F5" stroke="#165D78" stroke-width="1.4"/>
+<text x="1450" y="771.8" font-size="10.2" font-weight="700" fill="#0F172A" text-anchor="middle">E</text>
+<text x="1468" y="772" font-size="10.2" fill="#0F172A">Connector</text>
+<text x="38" y="798" font-size="9.8" fill="#475569">Atomic Saga Guarantee: Each step writes idempotency_key ({correlation_id}:{step}) + scrubbed XML ([REDACTED]) to Django. On Partial Failure, 'Resume from Failed Step' skips all DONE steps.</text>
+<text x="38" y="814" font-size="9.8" fill="#475569">RegClear Policy: 0 retries on credential failure to prevent 20-min regulatory account lockout. Selenium POM + Allure Report independently verifies all browser portals &amp; security gates.</text>
+</svg>

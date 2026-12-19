@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 844" width="1600" height="844" style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background:#FFFFFF;">
+<defs>
+  <pattern id="visio-grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M 24 0 L 0 0 0 24" fill="none" stroke="#F1F5F9" stroke-width="1"/></pattern>
+  <marker id="visio-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/></marker>
+</defs>
+<rect x="0" y="0" width="1600" height="844" fill="url(#visio-grid)"/>
+<rect x="20" y="20" width="1560" height="44" fill="#0F4C64"/>
+<text x="36" y="48" font-size="16" font-weight="700" fill="#FFFFFF">DocuGate — As-Is Process: Manual Commercial Settlement, Spreadsheet Reconciliation &amp; Portal Filing</text>
+<rect x="20" y="64" width="48" height="34" fill="#0F4C64" stroke="#FFFFFF" stroke-width="0.8"/>
+<rect x="68.0" y="64" width="420.6" height="34" fill="#165D78" stroke="#FFFFFF" stroke-width="0.8"/>
+<text x="278.3" y="86" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">1. Manual Intake &amp; Exports</text>
+<rect x="488.6" y="64" width="450.6" height="34" fill="#165D78" stroke="#FFFFFF" stroke-width="0.8"/>
+<text x="713.9" y="86" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">2. Spreadsheet Calc &amp; Email Review</text>
+<line x1="488.6" y1="98" x2="488.6" y2="718" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="6 5"/>
+<rect x="939.2" y="64" width="640.8" height="34" fill="#165D78" stroke="#FFFFFF" stroke-width="0.8"/>
+<text x="1259.6" y="86" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">3. Manual Portal Entry &amp; Archival</text>
+<line x1="939.2" y1="98" x2="939.2" y2="718" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="6 5"/>
+<rect x="20" y="98" width="48" height="155" fill="#0F4C64" stroke="#FFFFFF" stroke-width="0.8"/>
+<rect x="68" y="98" width="1512" height="155" fill="none" stroke="#1E293B" stroke-width="1.2"/>
+<g transform="rotate(-90 44.0 175.5)">
+  <text x="44.0" y="172.8" font-size="10.6" font-weight="700" fill="#FFFFFF" text-anchor="middle">Operations Maker</text>
+  <text x="44.0" y="185.8" font-size="10.6" font-weight="700" fill="#FFFFFF" text-anchor="middle">(Manual)</text>
+</g>
+<rect x="20" y="253" width="48" height="145" fill="#0F4C64" stroke="#FFFFFF" stroke-width="0.8"/>
+<rect x="68" y="253" width="1512" height="145" fill="none" stroke="#1E293B" stroke-width="1.2"/>
+<g transform="rotate(-90 44.0 325.5)">
+  <text x="44.0" y="322.8" font-size="10.6" font-weight="700" fill="#FFFFFF" text-anchor="middle">Operations Checker</text>
+  <text x="44.0" y="335.8" font-size="10.6" font-weight="700" fill="#FFFFFF" text-anchor="middle">(Manual)</text>
+</g>
+<rect x="20" y="398" width="48" height="155" fill="#0F4C64" stroke="#FFFFFF" stroke-width="0.8"/>
+<rect x="68" y="398" width="1512" height="155" fill="none" stroke="#1E293B" stroke-width="1.2"/>
+<g transform="rotate(-90 44.0 475.5)">
+  <text x="44.0" y="472.8" font-size="10.6" font-weight="700" fill="#FFFFFF" text-anchor="middle">Local Excel, PDFs</text>
+  <text x="44.0" y="485.8" font-size="10.6" font-weight="700" fill="#FFFFFF" text-anchor="middle">&amp; Email</text>
+</g>
+<rect x="20" y="553" width="48" height="165" fill="#0F4C64" stroke="#FFFFFF" stroke-width="0.8"/>
+<rect x="68" y="553" width="1512" height="165" fill="none" stroke="#1E293B" stroke-width="1.2"/>
+<g transform="rotate(-90 44.0 635.5)">
+  <text x="44.0" y="632.8" font-size="10.6" font-weight="700" fill="#FFFFFF" text-anchor="middle">CoreLedger / RegClear</text>
+  <text x="44.0" y="645.8" font-size="10.6" font-weight="700" fill="#FFFFFF" text-anchor="middle">/ DMS Portals</text>
+</g>
+<rect x="80.0" y="152.0" width="130" height="46" rx="23.0" ry="23.0" fill="#FDF2DC" stroke="#B47B1B" stroke-width="1.6"/>
+<text x="145" y="171.8" font-size="11.5" font-weight="700" fill="#0F172A" text-anchor="middle">Start: Daily</text>
+<text x="145" y="186.3" font-size="11.5" font-weight="700" fill="#0F172A" text-anchor="middle">settlement queue</text>
+<rect x="245.0" y="141.0" width="160" height="68" rx="2" fill="#FDF2DC" stroke="#B47B1B" stroke-width="1.5"/>
+<text x="325" y="164.4" font-size="11.2" fill="#0F172A" text-anchor="middle">Log in to Intake &amp; MIS</text>
+<text x="325" y="178.9" font-size="11.2" fill="#0F172A" text-anchor="middle">portals; download 4</text>
+<text x="325" y="193.4" font-size="11.2" fill="#0F172A" text-anchor="middle">separate Excel exports</text>
+<polyline points="210,175 245,175" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#visio-arr)"/>
+<rect x="237.5" y="438.0" width="175" height="74" rx="2" fill="#FDF2DC" stroke="#B47B1B" stroke-width="1.5"/>
+<text x="325" y="464.4" font-size="11.2" fill="#0F172A" text-anchor="middle">Open 5+ local Excel files</text>
+<text x="325" y="478.9" font-size="11.2" fill="#0F172A" text-anchor="middle">(Fees, Duty Slabs, Special</text>
+<text x="325" y="493.4" font-size="11.2" fill="#0F172A" text-anchor="middle">Rules) + daily FX PDF</text>
+<polyline points="325,209 325,438" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#visio-arr)"/>
+<rect x="487.5" y="436.0" width="195" height="78" rx="2" fill="#FDF2DC" stroke="#B47B1B" stroke-width="1.5"/>
+<text x="585" y="464.4" font-size="11.2" fill="#0F172A" text-anchor="middle">Manually VLOOKUP &amp; join</text>
+<text x="585" y="478.9" font-size="11.2" fill="#0F172A" text-anchor="middle">datasets; build Calculation</text>
+<text x="585" y="493.4" font-size="11.2" fill="#0F172A" text-anchor="middle">Sheet; fill yellow inputs</text>
+<polyline points="412,475 487,475" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#visio-arr)"/>
+<rect x="497.5" y="144.0" width="175" height="62" rx="2" fill="#FDF2DC" stroke="#B47B1B" stroke-width="1.5"/>
+<text x="585" y="164.4" font-size="11.2" fill="#0F172A" text-anchor="middle">Email Calculation Sheet</text>
+<text x="585" y="178.9" font-size="11.2" fill="#0F172A" text-anchor="middle">workbook to Checker</text>
+<text x="585" y="193.4" font-size="11.2" fill="#0F172A" text-anchor="middle">via Outlook</text>
+<polyline points="585,436 585,206" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#visio-arr)"/>
+<polygon points="790,282.0 857.5,325 790,368.0 722.5,325" fill="#FCEAEA" stroke="#C95B5B" stroke-width="1.5" stroke-dasharray="6 3"/>
+<text x="790" y="321.5" font-size="10.8" fill="#0F172A" text-anchor="middle">Checker approves</text>
+<text x="790" y="336.0" font-size="10.8" fill="#0F172A" text-anchor="middle">Excel figures?</text>
+<polyline points="672,175 790,175 790,282" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#visio-arr)"/>
+<polyline points="722,325 585,325 585,436" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#visio-arr)"/>
+<text x="605" y="316" font-size="10.5" font-weight="700" fill="#0F172A">No (Email back)</text>
+<rect x="917.5" y="597.0" width="175" height="76" rx="2" fill="#FDF2DC" stroke="#B47B1B" stroke-width="1.5"/>
+<text x="1005" y="624.4" font-size="11.2" fill="#0F172A" text-anchor="middle">Re-key bill liquidation</text>
+<text x="1005" y="638.9" font-size="11.2" fill="#0F172A" text-anchor="middle">&amp; loan payoff in</text>
+<text x="1005" y="653.4" font-size="11.2" fill="#0F172A" text-anchor="middle">CoreLedger UI screens</text>
+<polyline points="857,325 900,325 900,635 917,635" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#visio-arr)"/>
+<text x="865" y="316" font-size="10.5" font-weight="700" fill="#0F172A">Yes</text>
+<polygon points="1185,592.0 1250.0,635 1185,678.0 1120.0,635" fill="#FCEAEA" stroke="#C95B5B" stroke-width="1.5" stroke-dasharray="6 3"/>
+<text x="1185" y="631.5" font-size="10.8" fill="#0F172A" text-anchor="middle">Partial failure</text>
+<text x="1185" y="646.0" font-size="10.8" fill="#0F172A" text-anchor="middle">or timeout?</text>
+<polyline points="1092,635 1120,635" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#visio-arr)"/>
+<rect x="1097.5" y="442.0" width="175" height="66" rx="2" fill="#FCEAEA" stroke="#C95B5B" stroke-width="1.5" stroke-dasharray="6 3"/>
+<text x="1185" y="464.4" font-size="11.2" fill="#0F172A" text-anchor="middle">Manual reconciliation;</text>
+<text x="1185" y="478.9" font-size="11.2" fill="#0F172A" text-anchor="middle">save failed docs to local</text>
+<text x="1185" y="493.4" font-size="11.2" fill="#0F172A" text-anchor="middle">Downloads retry folder</text>
+<polyline points="1185,592 1185,508" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#visio-arr)"/>
+<text x="1194" y="540" font-size="10.5" font-weight="700" fill="#0F172A">Yes (High Risk)</text>
+<rect x="1282.5" y="597.0" width="175" height="76" rx="2" fill="#FDF2DC" stroke="#B47B1B" stroke-width="1.5"/>
+<text x="1370" y="624.4" font-size="11.2" fill="#0F172A" text-anchor="middle">Manually submit filing</text>
+<text x="1370" y="638.9" font-size="11.2" fill="#0F172A" text-anchor="middle">in RegClear Portal &amp;</text>
+<text x="1370" y="653.4" font-size="11.2" fill="#0F172A" text-anchor="middle">upload/index in DMS</text>
+<polyline points="1250,635 1282,635" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#visio-arr)"/>
+<text x="1256" y="626" font-size="10.5" font-weight="700" fill="#0F172A">No</text>
+<rect x="1287.5" y="293.0" width="165" height="64" rx="2" fill="#FDF2DC" stroke="#B47B1B" stroke-width="1.5"/>
+<text x="1370" y="314.4" font-size="11.2" fill="#0F172A" text-anchor="middle">Manual final CBS check</text>
+<text x="1370" y="328.9" font-size="11.2" fill="#0F172A" text-anchor="middle">&amp; email daily summary</text>
+<text x="1370" y="343.4" font-size="11.2" fill="#0F172A" text-anchor="middle">to operations unit</text>
+<polyline points="1370,597 1370,357" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#visio-arr)"/>
+<rect x="1457.5" y="152.0" width="105" height="46" rx="23.0" ry="23.0" fill="#FDF2DC" stroke="#B47B1B" stroke-width="1.6"/>
+<text x="1510" y="171.8" font-size="11.5" font-weight="700" fill="#0F172A" text-anchor="middle">End</text>
+<text x="1510" y="186.3" font-size="11.5" font-weight="700" fill="#0F172A" text-anchor="middle">(Manual)</text>
+<polyline points="1370,293 1370,175 1457,175" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#visio-arr)"/>
+<line x1="1110.0" y1="218" x2="1185" y2="442" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="5 4"/>
+<rect x="955" y="122" width="310" height="96" fill="#FEFCE8" stroke="#A18B15" stroke-width="1.3"/>
+<text x="965" y="140" font-size="11" font-weight="700" fill="#713F12">As-Is Pain Points Quantified</text>
+<text x="965" y="156" font-size="10.2" fill="#1E293B">• 5–10 local Excel workbooks (column drift &amp; unlicensed risk)</text>
+<text x="965" y="170" font-size="10.2" fill="#1E293B">• Emailed spreadsheets = zero field-level diff audit</text>
+<text x="965" y="184" font-size="10.2" fill="#1E293B">• Non-atomic 4-system entry = manual crash recovery</text>
+<text x="965" y="198" font-size="10.2" fill="#1E293B">• Local payload/PDF files = data-leakage exposure</text>
+<rect x="20" y="732" width="1560" height="92" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1"/>
+<rect x="36" y="747" width="50" height="22" rx="11" fill="#FDF2DC" stroke="#B47B1B" stroke-width="1.4"/>
+<text x="94" y="762" font-size="10.2" fill="#0F172A">Start / End</text>
+<rect x="175" y="747" width="48" height="22" fill="#E6F0F5" stroke="#165D78" stroke-width="1.4"/>
+<text x="231" y="762" font-size="10.2" fill="#0F172A">Automated step (Bot / API)</text>
+<rect x="400" y="747" width="48" height="22" fill="#FDF2DC" stroke="#B47B1B" stroke-width="1.4"/>
+<text x="456" y="762" font-size="10.2" fill="#0F172A">Manual step (Business user)</text>
+<rect x="632" y="747" width="48" height="22" fill="#E6F0F5" stroke="#165D78" stroke-width="1.4"/>
+<line x1="640" y1="747" x2="640" y2="769" stroke="#165D78" stroke-width="1.2"/>
+<line x1="672" y1="747" x2="672" y2="769" stroke="#165D78" stroke-width="1.2"/>
+<text x="688" y="762" font-size="10.2" fill="#0F172A">Sub-process</text>
+<polygon points="802,745 828,758 802,771 776,758" fill="#E6F0F5" stroke="#165D78" stroke-width="1.4"/>
+<text x="836" y="762" font-size="10.2" fill="#0F172A">Decision</text>
+<rect x="910" y="747" width="48" height="22" fill="#FCEAEA" stroke="#C95B5B" stroke-width="1.4" stroke-dasharray="5 3"/>
+<text x="966" y="762" font-size="10.2" fill="#0F172A">Security / Risk Gate</text>
+<rect x="1102" y="747" width="48" height="22" fill="#FEFCE8" stroke="#A18B15" stroke-width="1.4"/>
+<text x="1158" y="762" font-size="10.2" fill="#0F172A">Business rule / table</text>
+<polygon points="1296,747 1332,747 1332,762 1314,771 1296,762" fill="#E6F0F5" stroke="#165D78" stroke-width="1.4"/>
+<text x="1340" y="762" font-size="10.2" fill="#0F172A">Page hand-off</text>
+<circle cx="1450" cy="758" r="11" fill="#E6F0F5" stroke="#165D78" stroke-width="1.4"/>
+<text x="1450" y="761.8" font-size="10.2" font-weight="700" fill="#0F172A" text-anchor="middle">E</text>
+<text x="1468" y="762" font-size="10.2" fill="#0F172A">Connector</text>
+<text x="38" y="788" font-size="9.8" fill="#475569">As-Is Baseline: ~10 min AHT per case · 150–200 cases/day · 5 FTEs · High risk of spreadsheet column drift, email versioning errors, non-atomic crashes, and weak audit trail.</text>
+<text x="38" y="804" font-size="9.8" fill="#475569">Red dashed shapes highlight critical operational &amp; compliance risk points in the manual process that DocuGate To-Be eliminates.</text>
+</svg>
