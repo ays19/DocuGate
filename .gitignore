@@ -27,3 +27,5 @@ uipath/**/Exceptions_Screenshots/
 # Real/temp documents (never commit confidential files)
 inbox/
 temp/
+mock-dms/uploads/
+mock-dms/*.db
