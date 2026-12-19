@@ -4,7 +4,7 @@
 **Status:** Baseline Architecture Specification  
 **Domain:** Enterprise Financial & Commercial Document Settlement Operations  
 **Automation Stack:** DocuGate Control Plane (Django/React) · UiPath Solution v1.0.0 · n8n · Selenium QA (Allure)  
-**Editable Visio / Draw.io Source:** [`docs/diagrams/DocuGate_As_Is_and_To_Be_Swimlanes.drawio`](diagrams/DocuGate_As_Is_and_To_Be_Swimlanes.drawio) *(3 tabs; open in diagrams.net / VS Code or export directly to `.vsdx`)*
+**Native Microsoft Visio Sources (`.vsdx`):** [`DocuGate_As_Is_Process.vsdx`](diagrams/DocuGate_As_Is_Process.vsdx) · [`DocuGate_To_Be_Process.vsdx`](diagrams/DocuGate_To_Be_Process.vsdx) · [`DocuGate_All_Processes.vsdx`](diagrams/DocuGate_All_Processes.vsdx)
 
 ---
 

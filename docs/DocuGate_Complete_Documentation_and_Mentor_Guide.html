@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>DocuGate — Complete Project Documentation &amp; Mentor Presentation Guide</title>
+<style>
+  @page {
+    size: A4;
+    margin: 18mm 16mm 20mm 16mm;
+    @bottom-left {
+      content: "DocuGate — Enterprise Project Documentation & Mentor Guide (v1.0)";
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 8.5pt;
+      color: #64748b;
+    }
+    @bottom-right {
+      content: "Page " counter(page) " of " counter(pages);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 8.5pt;
+      color: #64748b;
+    }
+  }
+  @page :first {
+    margin: 18mm 18mm 18mm 18mm;
+    @bottom-left { content: none; }
+    @bottom-right { content: none; }
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    color: #0f172a;
+    font-size: 9.8pt;
+    line-height: 1.52;
+    background: #ffffff;
+  }
+
+  /* Cover Page */
+  .cover {
+    min-height: 238mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 20mm 16mm 16mm 16mm;
+    page-break-after: always;
+  }
+  .cover-tag {
+    display: inline-block;
+    font-size: 8.5pt;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #2563eb;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+  }
+  .cover h1 {
+    font-size: 28pt;
+    line-height: 1.15;
+    margin: 0 0 10px 0;
+    letter-spacing: -0.02em;
+    color: #0f172a;
+  }
+  .cover .subtitle {
+    font-size: 13pt;
+    color: #475569;
+    margin: 0 0 24px 0;
+    max-width: 92%;
+  }
+  .cover-meta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    border-top: 1px solid #e2e8f0;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 16px 0;
+    margin: 20px 0;
+  }
+  .meta-item .label { font-size: 7.8pt; text-transform: uppercase; letter-spacing: 0.06em; color: #64748b; font-weight: 600; }
+  .meta-item .val { font-size: 9.8pt; font-weight: 600; color: #0f172a; margin-top: 2px; }
+
+  .pill-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+  .pill {
+    font-size: 8.2pt;
+    font-weight: 600;
+    background: #f1f5f9;
+    color: #1e293b;
+    border: 1px solid #cbd5e1;
+    padding: 3px 9px;
+    border-radius: 5px;
+  }
+
+  /* Headings */
+  h2 {
+    font-size: 15pt;
+    color: #0f172a;
+    border-bottom: 2px solid #0f172a;
+    padding-bottom: 5px;
+    margin: 22px 0 12px 0;
+    page-break-after: avoid;
+  }
+  .ch-num { color: #2563eb; margin-right: 6px; }
+  h3 {
+    font-size: 11.2pt;
+    color: #1e293b;
+    margin: 14px 0 6px 0;
+    page-break-after: avoid;
+  }
+  p { margin: 0 0 8px 0; }
+  ul, ol { margin: 4px 0 10px 18px; padding: 0; }
+  li { margin-bottom: 4px; }
+
+  .page-break { page-break-before: always; }
+
+  /* Boxes & Callouts */
+  .callout {
+    background: #f8fafc;
+    border-left: 3.5px solid #2563eb;
+    border-top: 1px solid #e2e8f0;
+    border-right: 1px solid #e2e8f0;
+    border-bottom: 1px solid #e2e8f0;
+    border-radius: 0 6px 6px 0;
+    padding: 10px 13px;
+    margin: 10px 0 12px 0;
+    break-inside: avoid;
+  }
+  .callout.green { border-left-color: #16a34a; background: #f0fdf4; }
+  .callout.amber { border-left-color: #d97706; background: #fffbeb; }
+  .callout.dark { border-left-color: #0f172a; background: #f1f5f9; }
+  .callout-title { font-weight: 700; font-size: 9.2pt; margin-bottom: 4px; color: #0f172a; }
+
+  /* Tables */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 8px 0 14px 0;
+    font-size: 8.6pt;
+  }
+  th, td {
+    border: 1px solid #cbd5e1;
+    padding: 4.5px 7px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: #f1f5f9;
+    font-weight: 700;
+    color: #0f172a;
+  }
+  tr { break-inside: avoid; }
+
+  /* Code */
+  code {
+    font-family: "Cascadia Code", Consolas, Menlo, monospace;
+    font-size: 8.3pt;
+    background: #f1f5f9;
+    padding: 1px 4px;
+    border-radius: 3px;
+    color: #0f172a;
+  }
+  pre {
+    background: #0f172a;
+    color: #e2e8f0;
+    padding: 10px 12px;
+    border-radius: 6px;
+    font-family: "Cascadia Code", Consolas, Menlo, monospace;
+    font-size: 8pt;
+    line-height: 1.45;
+    overflow-x: auto;
+    white-space: pre-wrap;
+    margin: 8px 0 12px 0;
+    break-inside: avoid;
+  }
+
+  /* Grid & Cards */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 8px 0 12px 0; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 8px 0 12px 0; }
+  .card {
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 10px 12px;
+    background: #ffffff;
+    break-inside: avoid;
+  }
+  .stat-num { font-size: 16pt; font-weight: 700; color: #0f172a; }
+  .stat-lbl { font-size: 7.8pt; color: #64748b; text-transform: uppercase; font-weight: 600; }
+
+  /* Q&A Block */
+  .qa {
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 9px 12px;
+    margin-bottom: 9px;
+    break-inside: avoid;
+  }
+  .qa-q { font-weight: 700; color: #1e40af; margin-bottom: 4px; font-size: 9.4pt; }
+  .qa-a { color: #1e293b; font-size: 9pt; }
+
+  /* Diagrams */
+  .diagram-wrap {
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 10px;
+    background: #ffffff;
+    margin: 10px 0 14px 0;
+    text-align: center;
+    break-inside: avoid;
+  }
+  .diagram-caption {
+    font-size: 8.2pt;
+    color: #64748b;
+    margin-top: 6px;
+    font-style: italic;
+  }
+
+  /* TOC */
+  .toc { list-style: none; margin: 0; padding: 0; }
+  .toc li {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 0;
+    border-bottom: 1px dotted #cbd5e1;
+    font-size: 9.6pt;
+  }
+  .toc-ch { font-weight: 600; color: #0f172a; }
+  .toc-sub { color: #64748b; font-size: 8.6pt; }
+</style>
+</head>
+<body>
+
+<!-- ==================== COVER PAGE ==================== -->
+<div class="cover">
+  <div>
+    <div class="cover-tag">Internship Capstone · Complete Technical &amp; Mentor Handbook</div>
+    <h1>DocuGate</h1>
+    <p class="subtitle">Enterprise Document Clearing, Maker-Checker &amp; Hybrid Automation Control Plane — Complete Architecture, Security, Engineering &amp; Presentation Guide</p>
+
+    <div class="cover-meta">
+      <div class="meta-item">
+        <div class="label">Document Purpose</div>
+        <div class="val">End-to-End Study Guide &amp; Mentor Defense Manual</div>
+      </div>
+      <div class="meta-item">
+        <div class="label">Project Standard</div>
+        <div class="val">100% Original · Vendor-Neutral · Security-Hardened</div>
+      </div>
+      <div class="meta-item">
+        <div class="label">Core Platform Stack</div>
+        <div class="val">Django 6 + DRF · React 18 + TS · PostgreSQL (RLS)</div>
+      </div>
+      <div class="meta-item">
+        <div class="label">Automation &amp; QA Stack</div>
+        <div class="val">UiPath Solution · n8n · Selenium POM · Allure Report</div>
+      </div>
+      <div class="meta-item">
+        <div class="label">Security Posture</div>
+        <div class="val">19 OWASP Controls Implemented &amp; Unit-Verified</div>
+      </div>
+      <div class="meta-item">
+        <div class="label">Verification Status</div>
+        <div class="val">14/14 Backend · 2/2 Live Chrome E2E · 0 CVEs</div>
+      </div>
+    </div>
+
+    <div class="callout dark">
+      <div class="callout-title">How to Use This Document Before Your Mentor Review</div>
+      Read <strong>Chapter 1 &amp; Chapter 2</strong> to master the business story and ROI pitch. Study the diagrams in <strong>Chapter 3 &amp; Chapter 4</strong> so you can trace any transaction on a whiteboard. Review <strong>Chapter 6</strong> (all 19 security controls) and <strong>Chapter 12</strong> (15 tough mentor Q&amp;As) right before your demo — every answer is backed directly by working code and passing tests in your repository.
+    </div>
+
+    <div class="pill-row">
+      <span class="pill">Django + DRF</span>
+      <span class="pill">React + TypeScript</span>
+      <span class="pill">PostgreSQL RLS</span>
+      <span class="pill">Argon2 + TOTP MFA</span>
+      <span class="pill">HttpOnly Cookies</span>
+      <span class="pill">HMAC-SHA256</span>
+      <span class="pill">SSRF + Magic-Byte</span>
+      <span class="pill">UiPath Solution Mgmt</span>
+      <span class="pill">C# Coded + LINQ</span>
+      <span class="pill">AI Computer Vision</span>
+      <span class="pill">WebDriver Protocol</span>
+      <span class="pill">UiPath Test Explorer</span>
+      <span class="pill">UiPath Apps + Autopilot</span>
+      <span class="pill">n8n Workflows</span>
+      <span class="pill">Selenium POM + Allure</span>
+    </div>
+  </div>
+
+  <div style="font-size: 8.5pt; color: #64748b; display: flex; justify-content: space-between; border-top: 1px solid #e2e8f0; padding-top: 10px;">
+    <span>Workspace: <code>docugate/</code> (100% Synthetic Sandbox Environment)</span>
+    <span>Version 1.0 · December 2026</span>
+  </div>
+</div>
+
+<!-- ==================== TABLE OF CONTENTS ==================== -->
+<h2><span class="ch-num">00.</span>Table of Contents</h2>
+<ul class="toc">
+  <li><span class="toc-ch">01. Executive Summary &amp; Ready-to-Use Elevator Pitches</span><span class="toc-sub">What to say in 30s vs 2 min</span></li>
+  <li><span class="toc-ch">02. Real-World Business Problem &amp; ROI Case</span><span class="toc-sub">Why companies actually pay for this</span></li>
+  <li><span class="toc-ch">03. High-Level System Architecture &amp; Hybrid Decision Matrix</span><span class="toc-sub">SVG Blueprint · Tool Boundaries</span></li>
+  <li><span class="toc-ch">04. End-to-End Case Walkthrough (Step-by-Step Story)</span><span class="toc-sub">Sequence Diagram · State Machine</span></li>
+  <li><span class="toc-ch">05. Backend Engineering Deep Dive (Django + PostgreSQL + Saga)</span><span class="toc-sub">4 Apps · 14 Models · Calculator · Adapter</span></li>
+  <li><span class="toc-ch">06. All 19 Enterprise Security Controls Explained</span><span class="toc-sub">Attack → Code Fix → Automated Proof</span></li>
+  <li><span class="toc-ch">07. Minimalist React Frontend &amp; 4 Synthetic Sandbox Portals</span><span class="toc-sub">UX Design · HTML5 Canvas CV Target</span></li>
+  <li><span class="toc-ch">08. UiPath Enterprise Solution Deep Dive (Every Course Skill)</span><span class="toc-sub">LINQ · Coded C# · CV · WebDriver · Tests · Apps</span></li>
+  <li><span class="toc-ch">09. n8n Event Orchestration (Official Production Standards)</span><span class="toc-sub">No Ping-Pong · Error Flows · Batching</span></li>
+  <li><span class="toc-ch">10. Quality Engineering: Selenium POM, Allure Report &amp; CI/CD</span><span class="toc-sub">Verified Scorecard · 0 CVEs</span></li>
+  <li><span class="toc-ch">11. Codebase Map, Local Runbook &amp; 7-Minute Live Demo Script</span><span class="toc-sub">Exact Commands &amp; Click Flow</span></li>
+  <li><span class="toc-ch">12. Mentor Viva &amp; Interview Q&amp;A Cheat Sheet (15 Tough Questions)</span><span class="toc-sub">Senior-Level Answers</span></li>
+</ul>
+
+<!-- ==================== CHAPTER 1 ==================== -->
+<h2><span class="ch-num">01.</span>Executive Summary &amp; Elevator Pitches</h2>
+<p><strong>DocuGate</strong> is a security-hardened, vendor-neutral <strong>Enterprise Document Clearing, Maker-Checker, and Hybrid Automation Control Plane</strong>. It solves a real operational bottleneck across finance, banking, logistics, and B2B supply chains: coordinating high-value commercial settlements that span spreadsheets, PDFs, human approvals, core ledger APIs, legacy non-DOM terminals, UI-only regulatory portals, and document management systems (DMS).</p>
+
+<div class="callout green">
+  <div class="callout-title">Your 30-Second Mentor Pitch (Memorize This!)</div>
+  "I built <strong>DocuGate</strong> — an enterprise control plane and hybrid automation platform built with Django, React, PostgreSQL, UiPath, n8n, and Selenium with Allure reporting. In real financial and document operations, teams struggle with emailing calculation spreadsheets back and forth, brittle local Excel files, partial-commit crashes across multiple systems, and weak audit controls. DocuGate replaces that chaos with a minimalist Four-Eyes Maker-Checker workbench, an atomic 4-step Saga recovery engine, 19 built-in OWASP security controls, and a full modern UiPath Solution using Coded C#, LINQ, AI Computer Vision, Headless WebDriver, Test Explorer mocking, UiPath Apps, and Autopilot — all running safely against a 100% synthetic sandbox."
+</div>
+
+<div class="callout">
+  <div class="callout-title">Why This Project Is 100% Original, Reusable &amp; IP-Clean</div>
+  DocuGate does <strong>not</strong> clone any company's proprietary DMS or bank portal, and never connects to live systems or real customer files. Instead, it models universal enterprise patterns — <em>Commercial Settlement Cases</em>, <em>Versioned Master Rule Tables</em>, a <em>CoreLedger SOAP/XML Gateway</em>, a <em>Non-DOM Legacy Canvas Terminal</em>, a <em>UI-only Regulatory Clearing Portal (RegClear)</em>, and a <em>Pluggable Vendor-Neutral DMS Adapter (VaultDMS)</em>. Because the DMS and ledger layers are behind clean adapter interfaces, DocuGate can plug into <strong>any</strong> enterprise DMS (Paperless-ngx, Alfresco, SharePoint, or an internal DMS) simply by writing one adapter class and changing <code>.env</code>.
+</div>
+
+<!-- ==================== CHAPTER 2 ==================== -->
+<div class="page-break"></div>
+<h2><span class="ch-num">02.</span>Real-World Business Problem &amp; ROI Case (COO Perspective)</h2>
+<p>Before explaining code to a mentor or executive, always explain the <strong>business pain</strong>. Senior leaders care about risk reduction, speed, auditability, and maintainability.</p>
+
+<h3>The 5 Real Operational Pain Points DocuGate Solves</h3>
+<ol>
+  <li><strong>Spreadsheet Drift &amp; Local File Chaos:</strong> Operations teams often maintain 5–10 local Excel workbooks (fee schedules, tiered duty slabs, FX circulars, special client rules). One shifted column breaks bots silently, and unlicensed desktop Excel risks corrupting files. <em>DocuGate replaces all of them with versioned, Four-Eyes-approved PostgreSQL Master Rule Tables.</em></li>
+  <li><strong>Emailed Calculation Sheets &amp; Weak Maker-Checker:</strong> Humans manually edit yellow cells in emailed spreadsheets and email them back for bots to diff — or worse, bots hold both Maker and Checker credentials (a Segregation of Duties violation). <em>DocuGate provides a browser Workbench that logs every Bot-vs-Maker field diff immutably and blocks self-approval unconditionally on the server (<code>403 FOUR_EYES_VIOLATION</code>).</em></li>
+  <li><strong>Non-Atomic Multi-System Failures:</strong> When one business transaction touches 4 systems (Core Ledger → Financing/Legacy Terminal → Regulatory Portal → DMS), a crash at Step 3 leaves the transaction half-settled. Blindly re-running risks double-settlement! <em>DocuGate uses a 4-Step Atomic Saga Checkpointer with deterministic idempotency keys so admins click "Resume from Failed Step" and automatically skip already-committed steps.</em></li>
+  <li><strong>Fragmented Logs &amp; Unmasked Secrets on Bot Workstations:</strong> Dumping raw XML requests/responses into local desktop folders leaks credentials and makes troubleshooting slow. <em>DocuGate centralizes all traces under one UUID <code>correlation_id</code> and automatically scrubs passwords, tokens, and account digits to <code>[REDACTED]</code> before saving.</em></li>
+  <li><strong>Fragile In-Memory Notification Buffers &amp; Reactive Compliance:</strong> Batching notifications in bot RAM loses alerts if a run crashes. <em>DocuGate moves batching and SLA escalations to crash-safe n8n workflows + PostgreSQL idempotency records.</em></li>
+</ol>
+
+<h3>Projected Enterprise ROI Benchmark</h3>
+<div class="grid-4">
+  <div class="card"><div class="stat-lbl">Manual Baseline AHT</div><div class="stat-num">10.0 min</div><div style="font-size:8pt;color:#64748b;">Per settlement case</div></div>
+  <div class="card"><div class="stat-lbl">Automated Target AHT</div><div class="stat-num">1.8 min</div><div style="font-size:8pt;color:#16a34a;">82% time reduction</div></div>
+  <div class="card"><div class="stat-lbl">Annual Capacity Freed</div><div class="stat-num">~6,490 h</div><div style="font-size:8pt;color:#64748b;">~3.4 FTEs (180/day)</div></div>
+  <div class="card"><div class="stat-lbl">Outage Recovery RTO</div><div class="stat-num">&lt; 2 min</div><div style="font-size:8pt;color:#2563eb;">Idempotent Saga resume</div></div>
+</div>
+
+<!-- ==================== CHAPTER 3 ==================== -->
+<h2><span class="ch-num">03.</span>High-Level System Architecture &amp; Tool Boundaries</h2>
+
+<div class="diagram-wrap">
+  <svg viewBox="0 0 820 430" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family: -apple-system, Segoe UI, sans-serif;">
+    <defs>
+      <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
+      </marker>
+    </defs>
+
+    <!-- Layer 1: Experience -->
+    <rect x="12" y="10" width="796" height="66" rx="8" fill="#f8fafc" stroke="#cbd5e1" />
+    <text x="24" y="27" font-size="10" font-weight="700" fill="#64748b">1. EXPERIENCE LAYER</text>
+    <rect x="24" y="34" width="375" height="34" rx="5" fill="#ffffff" stroke="#0f172a" stroke-width="1.2" />
+    <text x="36" y="49" font-size="10.5" font-weight="700" fill="#0f172a">Minimalist React 18 + TypeScript SPA</text>
+    <text x="36" y="62" font-size="8.5" fill="#475569">HttpOnly Cookie Auth · Zero localStorage · Zero Source Maps</text>
+
+    <rect x="420" y="34" width="376" height="34" rx="5" fill="#ffffff" stroke="#2563eb" stroke-width="1.2" />
+    <text x="432" y="49" font-size="10.5" font-weight="700" fill="#1e40af">UiPath App: DocuGate Desk Express</text>
+    <text x="432" y="62" font-size="8.5" fill="#475569">Attended Mode Picker · FX PDF Storage Bucket · Live Queue KPIs</text>
+
+    <!-- Layer 2: Control Plane + Orchestration -->
+    <rect x="12" y="96" width="490" height="96" rx="8" fill="#eff6ff" stroke="#93c5fd" />
+    <text x="24" y="113" font-size="10" font-weight="700" fill="#1d4ed8">2. AUTHORITATIVE CONTROL PLANE (DJANGO 6 + DRF)</text>
+    <rect x="24" y="121" width="295" height="60" rx="5" fill="#ffffff" stroke="#1e40af" />
+    <text x="34" y="137" font-size="10" font-weight="700" fill="#0f172a">REST API (/api/v1/) &amp; 19 Security Controls</text>
+    <text x="34" y="150" font-size="8.2" fill="#334155">Argon2 · TOTP MFA · Four-Eyes · Rate Limits · SSRF</text>
+    <text x="34" y="162" font-size="8.2" fill="#334155">Magic-Byte Upload · HMAC Webhooks · Saga Engine</text>
+    <text x="34" y="174" font-size="8.2" fill="#334155">4 Apps: governance · cases · automation · dms_adapter</text>
+
+    <rect x="330" y="121" width="160" height="60" rx="5" fill="#ffffff" stroke="#0f172a" />
+    <text x="340" y="139" font-size="10" font-weight="700" fill="#0f172a">PostgreSQL 16 (RLS)</text>
+    <text x="340" y="153" font-size="8.2" fill="#334155">Row-Level Security</text>
+    <text x="340" y="165" font-size="8.2" fill="#334155">14 Normalized Models</text>
+    <text x="340" y="177" font-size="8.2" fill="#334155">+ Private Media Store</text>
+
+    <rect x="518" y="96" width="290" height="96" rx="8" fill="#f0fdf4" stroke="#86efac" />
+    <text x="530" y="113" font-size="10" font-weight="700" fill="#166534">3. EVENT ORCHESTRATION (n8n)</text>
+    <rect x="530" y="121" width="266" height="60" rx="5" fill="#ffffff" stroke="#16a34a" />
+    <text x="540" y="137" font-size="10" font-weight="700" fill="#0f172a">Official-Standard n8n Workflows</text>
+    <text x="540" y="150" font-size="8.2" fill="#334155">• One-way Dispatch → UiPath OAuth2 Queue</text>
+    <text x="540" y="162" font-size="8.2" fill="#334155">• Data-Table 5-Item Batching &amp; 2h SLA Alerts</text>
+    <text x="540" y="174" font-size="8.2" fill="#334155">• Set-IIFE Validator + Global Error Trigger</text>
+
+    <!-- Layer 4: UiPath Solution -->
+    <rect x="12" y="212" width="796" height="82" rx="8" fill="#fffbeb" stroke="#fcd34d" />
+    <text x="24" y="229" font-size="10" font-weight="700" fill="#92400e">4. UIPATH ENTERPRISE SOLUTION (DocuGate.Automation.Solution v1.0.0)</text>
+    <rect x="24" y="236" width="245" height="48" rx="5" fill="#ffffff" stroke="#d97706" />
+    <text x="34" y="252" font-size="9.5" font-weight="700" fill="#0f172a">DG_Dispatcher_WebDriver</text>
+    <text x="34" y="265" font-size="8" fill="#334155">Headless W3C WebDriver · C# LINQ 4-Way Join</text>
+    <text x="34" y="276" font-size="8" fill="#334155">Lambda Calculation Engine · CV PDF Fallback</text>
+
+    <rect x="282" y="236" width="262" height="48" rx="5" fill="#ffffff" stroke="#d97706" />
+    <text x="292" y="252" font-size="9.5" font-weight="700" fill="#0f172a">DG_Performer_SettlementEngine</text>
+    <text x="292" y="265" font-size="8" fill="#334155">REFramework · LINQ-to-XML SOAP Mutator</text>
+    <text x="292" y="276" font-size="8" fill="#334155">AI Computer Vision · Modern UI · Saga Checkpoints</text>
+
+    <rect x="556" y="236" width="240" height="48" rx="5" fill="#ffffff" stroke="#d97706" />
+    <text x="566" y="252" font-size="9.5" font-weight="700" fill="#0f172a">UiPath Test Explorer + Autopilot</text>
+    <text x="566" y="265" font-size="8" fill="#334155">Coded C# Unit Tests · Mocked Saga Workflows</text>
+    <text x="566" y="276" font-size="8" fill="#334155">20-Case Data-Driven Matrix · Auditable SDLC</text>
+
+    <!-- Layer 5: Synthetic Sandbox -->
+    <rect x="12" y="312" width="530" height="106" rx="8" fill="#f8fafc" stroke="#94a3b8" />
+    <text x="24" y="329" font-size="10" font-weight="700" fill="#334155">5. 100% SYNTHETIC ENTERPRISE SANDBOX (/sandbox/* · Toggleable)</text>
+    <rect x="24" y="337" width="120" height="68" rx="5" fill="#ffffff" stroke="#64748b" />
+    <text x="32" y="353" font-size="9" font-weight="700" fill="#0f172a">Intake Portal</text>
+    <text x="32" y="366" font-size="7.8" fill="#475569">Queue Table &amp; CSV</text>
+    <text x="32" y="378" font-size="7.8" fill="#2563eb">Target: WebDriver</text>
+    <text x="32" y="390" font-size="7.8" fill="#475569">Headless Mode</text>
+
+    <rect x="152" y="337" width="120" height="68" rx="5" fill="#ffffff" stroke="#64748b" />
+    <text x="160" y="353" font-size="9" font-weight="700" fill="#0f172a">CoreLedger + CV</text>
+    <text x="160" y="366" font-size="7.8" fill="#475569">SOAP/XML + Canvas</text>
+    <text x="160" y="378" font-size="7.8" fill="#2563eb">Target: LINQ-XML</text>
+    <text x="160" y="390" font-size="7.8" fill="#2563eb">&amp; AI Vision (CV)</text>
+
+    <rect x="280" y="337" width="120" height="68" rx="5" fill="#ffffff" stroke="#64748b" />
+    <text x="288" y="353" font-size="9" font-weight="700" fill="#0f172a">RegClear Portal</text>
+    <text x="288" y="366" font-size="7.8" fill="#475569">YY04 Pad · Lockout</text>
+    <text x="288" y="378" font-size="7.8" fill="#2563eb">Target: Modern UI</text>
+    <text x="288" y="390" font-size="7.8" fill="#475569">0-Retry Policy</text>
+
+    <rect x="408" y="337" width="122" height="68" rx="5" fill="#ffffff" stroke="#64748b" />
+    <text x="416" y="353" font-size="9" font-weight="700" fill="#0f172a">VaultDMS Adapter</text>
+    <text x="416" y="366" font-size="7.8" fill="#475569">Versions · Uniqueness</text>
+    <text x="416" y="378" font-size="7.8" fill="#2563eb">Target: REST API</text>
+    <text x="416" y="390" font-size="7.8" fill="#475569">Pluggable Design</text>
+
+    <!-- Layer 6: Independent QA -->
+    <rect x="556" y="312" width="252" height="106" rx="8" fill="#fef2f2" stroke="#fca5a5" />
+    <text x="568" y="329" font-size="10" font-weight="700" fill="#991b1b">6. INDEPENDENT QA &amp; CI GATES</text>
+    <rect x="568" y="337" width="228" height="68" rx="5" fill="#ffffff" stroke="#dc2626" />
+    <text x="578" y="353" font-size="9.5" font-weight="700" fill="#0f172a">Selenium POM + Allure Report</text>
+    <text x="578" y="366" font-size="8" fill="#334155">• E2E Browser + Cross-Portal QA</text>
+    <text x="578" y="378" font-size="8" fill="#334155">• Zero localStorage + Four-Eyes Proof</text>
+    <text x="578" y="390" font-size="8" fill="#334155">• pip-audit · npm audit · No-SourceMap</text>
+
+    <!-- Arrows -->
+    <line x1="210" y1="68" x2="210" y2="120" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)" />
+    <line x1="502" y1="145" x2="529" y2="145" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)" />
+    <line x1="650" y1="192" x2="650" y2="211" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)" />
+    <line x1="260" y1="294" x2="260" y2="311" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)" />
+    <line x1="175" y1="236" x2="175" y2="192" stroke="#475569" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arrow)" />
+  </svg>
+  <div class="diagram-caption">Figure 1: DocuGate 6-Layer Enterprise Architecture — Clean Separation of Control Plane, Orchestration, RPA Execution, Synthetic Targets, and QA</div>
+</div>
+
+<h3>Technology Responsibility Matrix (Explain This Clearly to Your Mentor!)</h3>
+<table>
+  <thead>
+    <tr><th>Tool / Layer</th><th>What It OWNS (Responsible For)</th><th>What It MUST NEVER Do (Anti-Pattern Avoided)</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>Django + DRF</strong></td><td>Single source of truth, state machine, Four-Eyes RBAC, deterministic financial verification, Saga checkpoints, security headers, scrubbed payload archive.</td><td>Never run long synchronous RPA jobs inside an HTTP request; never trust client-supplied <code>organization_id</code>.</td></tr>
+    <tr><td><strong>React + TypeScript</strong></td><td>Minimalist Maker-Checker Workbench, Bot-vs-Maker Diff UI, Saga Recovery console, MFA enrollment, Sandbox portals.</td><td>Never store JWTs in <code>localStorage</code>; never enforce security only by hiding UI buttons; never ship <code>.map</code> source maps.</td></tr>
+    <tr><td><strong>PostgreSQL (RLS)</strong></td><td>Normalized relational store + database-level Row-Level Security policies via <code>app.current_org_id</code>.</td><td>Never store raw binaries (PDFs stay in private file storage) or plaintext passwords/API secrets.</td></tr>
+    <tr><td><strong>n8n</strong></td><td>One-way event dispatch to Orchestrator, crash-safe Data Table notification batching, hourly SLA escalation, global Error Trigger.</td><td>Never act as the source of truth for permissions; never do Django ↔ n8n webhook ping-pong.</td></tr>
+    <tr><td><strong>UiPath Solution</strong></td><td>Unattended/Attended RPA: Headless WebDriver scraping, C# LINQ joins, LINQ-to-XML SOAP mutation, AI Computer Vision on Canvas/PDFs, Modern UI filing, Test Explorer unit/mock tests.</td><td>Never hardcode credentials or URLs; never retry regulatory portal logins blindly (0-retry lockout rule).</td></tr>
+    <tr><td><strong>Selenium + Allure</strong></td><td>Independent Software QA regression suite verifying browser UI, security assertions, and cross-portal outcomes in CI/CD.</td><td>Never replace UiPath for production business RPA execution; never use fixed <code>time.sleep()</code> waits.</td></tr>
+  </tbody>
+</table>
+
+<h3>Hybrid Automation Decision Tree (Why We Use 5 Different Integration Techniques)</h3>
+<ul>
+  <li><strong>System has a REST/SOAP API?</strong> → Use <strong>Typed C# API Calls + LINQ-to-XML</strong> (<code>CoreLedger</code>, <code>VaultDMS</code>). Fastest and zero UI breakage.</li>
+  <li><strong>Web portal needs fast background scraping on locked-down VMs?</strong> → Use <strong>UiPath WebDriver Protocol (Headless)</strong> (<code>/sandbox/intake</code>). Needs zero browser extensions!</li>
+  <li><strong>Screen has NO DOM elements (HTML5 Canvas / VDI / Citrix / Scanned PDF)?</strong> → Use <strong>UiPath AI Computer Vision</strong> (<code>/sandbox/legacy-terminal</code>). Targets pixels visually!</li>
+  <li><strong>Third-party web portal has no API but normal DOM controls?</strong> → Use <strong>UiPath Modern UI + Object Repository</strong> (<code>/sandbox/regclear</code>).</li>
+  <li><strong>Need automated QA proof that our own web app works end-to-end?</strong> → Use <strong>Selenium Python + Pytest POM + Allure Report</strong> in CI/CD.</li>
+</ul>
+
+<!-- ==================== CHAPTER 4 ==================== -->
+<div class="page-break"></div>
+<h2><span class="ch-num">04.</span>End-to-End Business Workflow Walkthrough</h2>
+<p>When your mentor asks <em>"Walk me through what actually happens to a single case from start to finish,"</em> tell the story of synthetic case <strong><code>CG-2026-1001</code></strong>:</p>
+
+<div class="diagram-wrap">
+  <svg viewBox="0 0 820 265" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family: -apple-system, Segoe UI, sans-serif;">
+    <defs>
+      <marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e293b" />
+      </marker>
+    </defs>
+
+    <!-- 6 Steps Horizontal Flow -->
+    <rect x="10" y="18" width="122" height="86" rx="6" fill="#eff6ff" stroke="#2563eb" />
+    <text x="18" y="35" font-size="9" font-weight="700" fill="#1e40af">1. INTAKE &amp; LINQ</text>
+    <text x="18" y="50" font-size="7.8" fill="#334155">Headless WebDriver</text>
+    <text x="18" y="62" font-size="7.8" fill="#334155">scrapes /sandbox/intake</text>
+    <text x="18" y="74" font-size="7.8" fill="#334155">C# LINQ joins 4 tables</text>
+    <text x="18" y="86" font-size="7.8" fill="#334155">POST via X-API-Key</text>
+
+    <line x1="132" y1="61" x2="146" y2="61" stroke="#1e293b" stroke-width="1.4" marker-end="url(#arr2)" />
+
+    <rect x="148" y="18" width="122" height="86" rx="6" fill="#fffbeb" stroke="#d97706" />
+    <text x="156" y="35" font-size="9" font-weight="700" fill="#92400e">2. MAKER ENRICH</text>
+    <text x="156" y="50" font-size="7.8" fill="#334155">Uploads PDF (magic-byte</text>
+    <text x="156" y="62" font-size="7.8" fill="#334155">checked). Edits yellow</text>
+    <text x="156" y="74" font-size="7.8" fill="#334155">FX/SWIFT inputs.</text>
+    <text x="156" y="86" font-size="7.8" fill="#334155">Diffs saved immutably.</text>
+
+    <line x1="270" y1="61" x2="284" y2="61" stroke="#1e293b" stroke-width="1.4" marker-end="url(#arr2)" />
+
+    <rect x="286" y="18" width="122" height="86" rx="6" fill="#f0fdf4" stroke="#16a34a" />
+    <text x="294" y="35" font-size="9" font-weight="700" fill="#166534">3. FOUR-EYES</text>
+    <text x="294" y="50" font-size="7.8" fill="#334155">Checker != Maker</text>
+    <text x="294" y="62" font-size="7.8" fill="#334155">(403 if same user!).</text>
+    <text x="294" y="74" font-size="7.8" fill="#334155">Reviews Diff Table &amp;</text>
+    <text x="294" y="86" font-size="7.8" fill="#334155">clicks Approve.</text>
+
+    <line x1="408" y1="61" x2="422" y2="61" stroke="#1e293b" stroke-width="1.4" marker-end="url(#arr2)" />
+
+    <rect x="424" y="18" width="122" height="86" rx="6" fill="#f8fafc" stroke="#0f172a" />
+    <text x="432" y="35" font-size="9" font-weight="700" fill="#0f172a">4. n8n DISPATCH</text>
+    <text x="432" y="50" font-size="7.8" fill="#334155">One-way HMAC event</text>
+    <text x="432" y="62" font-size="7.8" fill="#334155">to n8n. Set-IIFE check.</text>
+    <text x="432" y="74" font-size="7.8" fill="#334155">OAuth2 enqueues</text>
+    <text x="432" y="86" font-size="7.8" fill="#334155">CASE-{correlation_id}.</text>
+
+    <line x1="546" y1="61" x2="560" y2="61" stroke="#1e293b" stroke-width="1.4" marker-end="url(#arr2)" />
+
+    <rect x="562" y="18" width="122" height="86" rx="6" fill="#eff6ff" stroke="#2563eb" />
+    <text x="570" y="35" font-size="9" font-weight="700" fill="#1e40af">5. 4-STEP SAGA</text>
+    <text x="570" y="50" font-size="7.8" fill="#334155">1) CoreLedger SOAP</text>
+    <text x="570" y="62" font-size="7.8" fill="#334155">2) Legacy Canvas (CV)</text>
+    <text x="570" y="74" font-size="7.8" fill="#334155">3) RegClear UI Filing</text>
+    <text x="570" y="86" font-size="7.8" fill="#334155">4) VaultDMS Archive</text>
+
+    <line x1="684" y1="61" x2="698" y2="61" stroke="#1e293b" stroke-width="1.4" marker-end="url(#arr2)" />
+
+    <rect x="700" y="18" width="110" height="86" rx="6" fill="#f0fdf4" stroke="#16a34a" />
+    <text x="708" y="35" font-size="9" font-weight="700" fill="#166534">6. SETTLED</text>
+    <text x="708" y="50" font-size="7.8" fill="#334155">All XML scrubbed</text>
+    <text x="708" y="62" font-size="7.8" fill="#334155">to [REDACTED].</text>
+    <text x="708" y="74" font-size="7.8" fill="#334155">Audit CSV ready.</text>
+    <text x="708" y="86" font-size="7.8" fill="#334155">5-bill batch alert.</text>
+
+    <!-- Failure Recovery Loop Below -->
+    <rect x="190" y="140" width="460" height="105" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-dasharray="5 3" />
+    <text x="206" y="160" font-size="9.5" font-weight="700" fill="#991b1b">ATOMIC SAGA PARTIAL-FAILURE RECOVERY PATH (Zero Double-Settlement)</text>
+    <text x="206" y="178" font-size="8.4" fill="#334155">• Suppose Step 1 (CoreLedger Liquidation) SUCCEEDS (Status = DONE), then Step 2 TIMES OUT (Status = FAILED).</text>
+    <text x="206" y="194" font-size="8.4" fill="#334155">• Case moves to PARTIAL_FAILURE. Scrubbed 504 XML is visible under correlation_id in Saga Trace UI.</text>
+    <text x="206" y="210" font-size="8.4" fill="#334155">• Supervisor clicks "Resume from Failed Step": Django resets ONLY Step 2 to PENDING and emits resume_from_step=2.</text>
+    <text x="206" y="226" font-size="8.4" fill="#166534" font-weight="700">• Performer automatically SKIPS Step 1 (idempotency_key already DONE) and finishes Steps 2 → 3 → 4 cleanly!</text>
+
+    <line x1="622" y1="104" x2="622" y2="139" stroke="#dc2626" stroke-width="1.4" marker-end="url(#arr2)" />
+  </svg>
+  <div class="diagram-caption">Figure 2: End-to-End Case Lifecycle and Idempotent Saga Recovery Mechanism</div>
+</div>
+
+<div class="page-break"></div>
+<h3>4.1 As-Is Cross-Functional Swimlane Diagram (Manual Baseline)</h3>
+<div class="diagram-wrap">
+  <img src="diagrams/01_DocuGate_As_Is_Process.png" alt="DocuGate As-Is Process Swimlane" style="width:100%; height:auto; display:block;" />
+  <div class="diagram-caption">Figure 3: DocuGate As-Is Process — Manual Intake, Spreadsheet Reconciliation, Email Review &amp; Portal Filing</div>
+</div>
+
+<h3>4.2 To-Be Cross-Functional Swimlane Diagram (Part 1 of 2 — Intake, C# LINQ, Maker-Checker &amp; Dispatch)</h3>
+<div class="diagram-wrap">
+  <img src="diagrams/02_DocuGate_To_Be_Process_Part1.png" alt="DocuGate To-Be Process Part 1" style="width:100%; height:auto; display:block;" />
+  <div class="diagram-caption">Figure 4: DocuGate To-Be Process (Part 1 of 2) — Headless WebDriver, C# LINQ Engine, Four-Eyes &amp; n8n Dispatch</div>
+</div>
+
+<h3>4.3 To-Be Cross-Functional Swimlane Diagram (Part 2 of 2 — Atomic 4-Step Saga, AI CV, Recovery &amp; QA)</h3>
+<div class="diagram-wrap">
+  <img src="diagrams/03_DocuGate_To_Be_Process_Part2.png" alt="DocuGate To-Be Process Part 2" style="width:100%; height:auto; display:block;" />
+  <div class="diagram-caption">Figure 5: DocuGate To-Be Process (Part 2 of 2) — CoreLedger SOAP, HTML5 Canvas AI CV, RegClear, VaultDMS &amp; Selenium Allure</div>
+</div>
+
+<!-- ==================== CHAPTER 5 ==================== -->
+<h2><span class="ch-num">05.</span>Backend Engineering Deep Dive (Django + PostgreSQL)</h2>
+<p>Instead of an overengineered 28-model monolith, the Django backend (<code>backend/</code>) is cleanly structured into <strong>4 cohesive core apps</strong> (14 models total) plus 1 toggleable <code>sandbox</code> app (disabled in production via <code>ENABLE_SANDBOX=false</code>).</p>
+
+<table>
+  <thead>
+    <tr><th>Django App</th><th>Models</th><th>Core Responsibility</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>apps.governance</code></td><td><code>Organization</code>, <code>Branch</code>, <code>UserProfile</code>, <code>ServiceApiKey</code>, <code>MasterRuleSet</code>, <code>AuditEvent</code></td><td>Multi-tenant boundary, Argon2/TOTP MFA/3-strike lockout, hashed scoped service keys, versioned Four-Eyes Master Rules, immutable ISO-style audit trail, PostgreSQL RLS migration &amp; SSRF guard.</td></tr>
+    <tr><td><code>apps.cases</code></td><td><code>SettlementCase</code>, <code>CaseDocument</code>, <code>CaseFieldOverride</code>, <code>ApprovalDecision</code></td><td>Authoritative state machine, deterministic financial calculator (<code>calculator.py</code>), Bot-vs-Maker diff ledger, unconditional Four-Eyes approval, magic-byte private file upload &amp; download.</td></tr>
+    <tr><td><code>apps.automation</code></td><td><code>AllowedProcessRegistry</code>, <code>SagaExecutionStep</code>, <code>ExternalPayloadLog</code>, <code>NotificationBatchRecord</code></td><td>Allowlisted Orchestrator process dispatch, 4-step atomic Saga checkpointer, scrubbed XML/JSON payload archive, HMAC-SHA256 inbound webhook verification.</td></tr>
+    <tr><td><code>apps.dms_adapter</code></td><td><em>Adapter Pattern (stateless)</em></td><td>Abstract <code>DmsAdapterBase</code> + <code>VaultDmsAdapter</code> (SSRF-validated). Lets DocuGate connect to any enterprise DMS without changing business logic.</td></tr>
+    <tr><td><code>apps.sandbox</code></td><td>6 Sandbox Models</td><td>Toggleable synthetic Intake Queue, CoreLedger SOAP/XML Gateway (with XXE block &amp; <code>CL-CLOSED-97</code> auto-reopen), Legacy Canvas API, RegClear Portal, and VaultDMS.</td></tr>
+  </tbody>
+</table>
+
+<h3>Deterministic Financial Calculation Engine (Exact Parity Between Python &amp; C#)</h3>
+<p>Both Django (<code>backend/apps/cases/calculator.py</code>) and UiPath C# (<code>SettlementCalculationEngine.cs</code>) implement the exact same deterministic financial formulas using exact <code>Decimal</code> arithmetic (never floating point!):</p>
+<ul>
+  <li><strong>Intermediary Charge Routing:</strong> <code>Principal - Proceeds</code>. If positive → <code>CHG1_DEDUCT</code>; if negative (Proceeds &gt; Principal) → <code>CHG2_REBATE</code> using absolute value.</li>
+  <li><strong>Standard Local Fees:</strong> Collection Fee = <code>MAX(0.15% × PrincipalLocal, 500.00)</code>; Handling Fee = <code>100.00</code>; Withholding Tax = <code>0.50% × ProceedsLocal</code>.</li>
+  <li><strong>Cross-Border vs. Domestic FCY Fee Tiers:</strong> Cross-border: <code>&le; $10,000 → $25</code>, <code>&gt; $10,000 → $50</code>. Domestic: <code>&lt; $5,000 → $15</code>, <code>$5,000–$10,000 → $25</code>, <code>&gt; $10,000 → $50</code>.</li>
+  <li><strong>6-Tier Multi-Year Statutory Duty Slabs:</strong> <code>&le;100k→0 | 100k–500k→150 | 500k–1M→500 | 1M–10M→3,000 | 10M–50M→15,000 | &gt;50M→40,000</code>. If linked financing originated in a <em>prior calendar year</em>, sums <code>Slab(PriorYearClosingDue) + Slab(CurrentOutstanding)</code>!</li>
+  <li><strong>Tax Waiver Code <code>99</code> Check:</strong> Inspects 16-char instrument ref positions 9–10 (or 12-char positions 5–6). Equals <code>"99"</code> → <code>TaxWaiverEligible = true</code>.</li>
+  <li><strong>Regulatory Reference Padding:</strong> Locates <code>YY04</code> marker; if followed by 4 digits, zero-pads to 5 digits (<code>INST202699041234 → INST2026990401234</code>).</li>
+  <li><strong>Quarterly Capitalization Schedule:</strong> Returns exact calendar quarter-ends (Mar 31, Jun 30, Sep 30, Dec 31) strictly between start &amp; maturity dates for <code>STANDARD</code> mode; skips for <code>PROFIT_SHARING</code> mode.</li>
+  <li><strong>4-Way Split Disbursement (<code>S01–S04</code>):</strong> Computes <code>ROUND((SplitAmount / Proceeds) × 100, 3)</code> across up to 4 accounts.</li>
+</ul>
+
+<!-- ==================== CHAPTER 6 ==================== -->
+<div class="page-break"></div>
+<h2><span class="ch-num">06.</span>All 19 Enterprise Security Controls — Explained Simply</h2>
+<p>Every security requirement you asked for is <strong>genuinely implemented in production code</strong> — not just talked about in slides — and verified by automated tests in <code>backend/tests/test_security_and_workflows.py</code> and Selenium.</p>
+
+<table>
+  <thead>
+    <tr><th style="width:4%;">#</th><th style="width:20%;">Security Control</th><th style="width:44%;">How DocuGate Implements It in Code</th><th style="width:32%;">How to Prove It to Your Mentor</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>1</td><td><strong>Strict CORS Policy</strong></td><td><code>CORS_ALLOW_ALL_ORIGINS = False</code>; explicit <code>CORS_ALLOWED_ORIGINS</code> env allowlist + explicit allowed methods/headers in <code>settings.py</code>.</td><td>Show <code>settings.py</code> lines 155–176; arbitrary origins cannot read credentialed responses.</td></tr>
+    <tr><td>2</td><td><strong>HMAC-SHA256 Webhook Signatures</strong></td><td><code>X-DocuGate-Signature</code> + <code>X-DocuGate-Timestamp</code> (&le; 300s replay window) verified via constant-time <code>hmac.compare_digest()</code> in <code>security.py</code>.</td><td>Unit test rejects missing, tampered, and 15-min-old replayed webhooks with <code>403</code>.</td></tr>
+    <tr><td>3</td><td><strong>No Exposed Source Maps</strong></td><td><code>vite.config.ts</code> forces <code>build: { sourcemap: false }</code> + npm script <code>check-no-sourcemaps</code> fails CI if any <code>.map</code> file exists in <code>dist/</code>.</td><td>Run <code>npm run check-no-sourcemaps</code> → prints <code>OK: Zero source maps in dist/</code>.</td></tr>
+    <tr><td>4</td><td><strong>Sensitive Data Redaction</strong></td><td><code>redact_sensitive_payload()</code> &amp; <code>redact_sensitive_text()</code> mask passwords, tokens, XML <code>&lt;PASSWORD&gt;/&lt;USERID&gt;</code> tags, and account digits to <code>[REDACTED]</code> before saving logs.</td><td>Open Saga Trace UI after running a case — password tags literally display <code>[REDACTED]</code>.</td></tr>
+    <tr><td>5</td><td><strong>Vulnerable Dependency Audits</strong></td><td>CI runs <code>pip-audit -r backend/requirements.txt</code> and <code>npm audit --audit-level=high</code>. We actually caught 4 CVEs in React Router/Vite and upgraded them to <strong>0 CVEs</strong>!</td><td>Show <code>pip-audit</code> = 0 vulnerabilities and <code>npm audit</code> = 0 vulnerabilities.</td></tr>
+    <tr><td>6</td><td><strong>Dedicated JWT Secrets &amp; Rotation</strong></td><td>Separate <code>JWT_SIGNING_KEY</code> (must differ from Django <code>SECRET_KEY</code> in prod), 15-min access JWT, rotating refresh tokens with server-side blacklist.</td><td>Show startup guard in <code>settings.py</code> rejecting weak/placeholder keys in production.</td></tr>
+    <tr><td>7</td><td><strong>Scoped Hashed API Secrets</strong></td><td>Service keys (<code>dg_svc_&lt;prefix&gt;.&lt;secret&gt;</code>) stored strictly as salted SHA-256 hashes; shown once on creation; endpoints check exact scopes (<code>cases:ingest</code> vs <code>saga:checkpoint</code>).</td><td>Unit test proves a key with <code>cases:ingest</code> gets <code>403</code> on <code>/checkpoints/</code>.</td></tr>
+    <tr><td>8</td><td><strong>Zero Tokens in <code>localStorage</code></strong></td><td>JWTs live exclusively in <strong><code>HttpOnly</code>, <code>Secure</code>, <code>SameSite=Lax</code> cookies</strong> paired with CSRF double-submit header (<code>X-CSRFToken</code>). Frontend JS never touches JWTs.</td><td>Live Selenium test asserts <code>window.localStorage.length === 0</code> after login!</td></tr>
+    <tr><td>9</td><td><strong>Zero Default Credentials</strong></td><td>No hardcoded <code>admin/admin</code> in code or Docker. <code>seed_demo_data</code> generates random 16-char passwords if env vars are blank and refuses to run when <code>DEBUG=False</code>.</td><td>Show <code>docker-compose.yaml</code> (<code>:?required</code>) and <code>seed_demo_data.py</code>.</td></tr>
+    <tr><td>10</td><td><strong>BOLA / IDOR Prevention</strong></td><td>Every queryset filters strictly by <code>get_request_organization(request)</code> derived from the authenticated user — never trusting client-supplied org IDs.</td><td>Unit test proves Tenant B fetching Tenant A's case UUID gets <code>404 Not Found</code>.</td></tr>
+    <tr><td>11</td><td><strong>Rate Limiting &amp; 3-Strike Lockout</strong></td><td>DRF throttles (<code>login: 5/min</code>, <code>upload: 20/min</code>, <code>webhook: 60/min</code>) returning <code>429</code> + persistent 3-strike 15-minute account lockout returning <code>423 Locked</code>.</td><td>Unit tests prove both <code>429 Too Many Requests</code> and <code>423 Locked</code> + Admin unlock.</td></tr>
+    <tr><td>12</td><td><strong>Argon2 Password Security</strong></td><td><code>Argon2PasswordHasher</code> primary hasher + <code>ComplexPasswordValidator</code> enforcing &ge; 12 chars with uppercase, lowercase, digit, and special character.</td><td>Unit test verifies DB hash starts with <code>argon2$</code> and rejects weak passwords.</td></tr>
+    <tr><td>13</td><td><strong>TOTP MFA + Recovery Codes</strong></td><td>RFC 6238 TOTP (<code>pyotp</code>) with provisioning URI, 6-digit login verification step (<code>202 mfa_required</code>), and 8 single-use SHA-256 hashed backup codes.</td><td>Unit test + live Security Center UI enrollment flow.</td></tr>
+    <tr><td>14</td><td><strong>Server-Side RBAC &amp; Four-Eyes</strong></td><td><code>HasRoles</code> enforces <code>ORG_ADMIN / MAKER / CHECKER / AUDITOR</code> on the server; <code>CheckerDecisionView</code> blocks <code>case.maker_id == request.user.id</code> unconditionally.</td><td>Even an <code>ORG_ADMIN</code> who acts as Maker gets <code>403 FOUR_EYES_VIOLATION</code> on approve!</td></tr>
+    <tr><td>15</td><td><strong>PostgreSQL Row-Level Security</strong></td><td>Custom migration <code>0002_postgres_rls.py</code> enables <code>ROW LEVEL SECURITY</code> + tenant policies across all 12 tenant tables; <code>TenantRLSMiddleware</code> sets <code>app.current_org_id</code> per request.</td><td>Show <code>0002_postgres_rls.py</code> and <code>TenantRLSMiddleware</code> — DB-engine defense-in-depth!</td></tr>
+    <tr><td>16</td><td><strong>SQL Injection Prevention</strong></td><td>100% parameterized Django ORM queries + strict UUID URL converters; zero raw interpolated SQL anywhere.</td><td>Unit test sends <code>' OR '1'='1; DROP TABLE...</code> → safely neutralized with empty list.</td></tr>
+    <tr><td>17</td><td><strong>XSS &amp; Security Headers</strong></td><td><code>SecurityHeadersMiddleware</code> injects strict CSP, <code>nosniff</code>, <code>X-Frame-Options: DENY</code>, <code>Referrer-Policy</code>, <code>Permissions-Policy</code>; <code>sanitize_plain_text()</code> strips HTML/script tags; zero <code>dangerouslySetInnerHTML</code>.</td><td>Unit test submits <code>&lt;script&gt;alert(1)&lt;/script&gt;</code> → stripped cleanly + CSP header verified.</td></tr>
+    <tr><td>18</td><td><strong>Magic-Byte File Upload Guard</strong></td><td><code>validate_uploaded_file()</code> checks extension allowlist, &le; 10 MB size, path-traversal block, <strong>binary magic-byte signature</strong> (<code>%PDF-</code>, PNG, JPEG, ZIP/XLSX), UUID storage filename, SHA-256 duplicate block, and authenticated <code>nosniff</code> download.</td><td>Both Pytest &amp; live Selenium upload a script renamed to <code>.pdf</code> → rejected <code>400</code>!</td></tr>
+    <tr><td>19</td><td><strong>SSRF Outbound Guard (+ XXE)</strong></td><td><code>ssrf.py</code> resolves DNS and blocks loopback, private RFC1918, link-local, and cloud metadata IPs (<code>169.254.169.254</code>), disables redirects; SOAP gateway also blocks <code>&lt;!DOCTYPE/&lt;!ENTITY</code> XXE payloads!</td><td>Unit tests + live Security Center SSRF tester block <code>169.254.169.254</code> &amp; XXE.</td></tr>
+  </tbody>
+</table>
+
+<!-- ==================== CHAPTER 7 ==================== -->
+<div class="page-break"></div>
+<h2><span class="ch-num">07.</span>Minimalist React Frontend &amp; 4 Synthetic Sandbox Portals</h2>
+<p>Enterprise operations software should be <strong>fast, calm, readable, and predictable</strong> — not visually distracting. DocuGate's React 18 + TypeScript frontend uses a minimalist white/slate palette (total compiled CSS is only <strong>4.34 kB</strong>!) with high-contrast tables, subtle status badges, and stable <code>data-testid</code> attributes on every interactive element.</p>
+
+<div class="grid-2">
+  <div class="card">
+    <h3 style="margin-top:0;">Control Plane Pages (<code>/app</code>)</h3>
+    <ul>
+      <li><strong><code>/login</code>:</strong> Minimalist sign-in card with 2-step TOTP MFA input and <code>423</code> lockout alerts.</li>
+      <li><strong><code>/</code> (Dashboard):</strong> 4 KPI stat cards (Total, Pending Checker, Settled, Hours Saved), search bar, Create Case modal, and status table.</li>
+      <li><strong><code>/cases/:id</code> (Workbench):</strong> Split-pane Calculation Snapshot + Magic-Byte File Uploader on the left; Yellow-highlighted Maker Enrichment inputs, Bot-vs-Maker Diff Table, and Four-Eyes Checker controls on the right.</li>
+      <li><strong><code>/rules</code> (Master Rules):</strong> Versioned Fee/Duty/FX rule sets with Maker proposal, Checker approval, and one-click VaultDMS sync.</li>
+      <li><strong><code>/traces/:correlationId</code> (Saga Console):</strong> 4-step pipeline table, "Simulate Step 2 Failure", "Resume from Failed Step", and Redacted XML Payload Inspector.</li>
+      <li><strong><code>/security</code> (Security Center):</strong> Live TOTP MFA setup + recovery codes, SSRF URL tester, Scoped API Key generator, Account Lockout unlocker, and Audit CSV export.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0;">4 Synthetic Sandbox Portals (<code>/sandbox/*</code>)</h3>
+    <ul>
+      <li><strong><code>/sandbox/intake</code> (WebDriver Target):</strong> Filterable pending orders table (<code>AUTOMATION_BOT</code>) + CSV export. Automated silently in headless mode by <code>DG_Dispatcher_WebDriver</code>.</li>
+      <li><strong><code>/sandbox/legacy-terminal</code> (AI CV Target):</strong> Intentionally draws the <code>ACCEPT OVERRIDE</code> button strictly as <strong>pixels on an HTML5 <code>&lt;canvas&gt;</code></strong> with zero DOM button tags — authentically proving why UiPath AI Computer Vision is needed!</li>
+      <li><strong><code>/sandbox/regclear</code> (Modern UI Target):</strong> UI-only regulatory filing form enforcing <code>YY04</code> zero-padding, duplicate blocking (<code>409</code>), and verifiable receipt generation (<code>RC-2026-XXXXXX</code>).</li>
+      <li><strong><code>/sandbox/vault-dms</code> (REST API &amp; QA Target):</strong> Vendor-neutral DMS archive enforcing composite uniqueness (<code>bill_ref AND instrument_ref AND version</code>), OCR status, and synced master rule records.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ==================== CHAPTER 8 ==================== -->
+<h2><span class="ch-num">08.</span>UiPath Enterprise Solution Deep Dive (Every Course Skill)</h2>
+<p>Inside <code>uipath/DocuGate.Automation.Solution/</code>, every advanced topic from your UiPath Professional curriculum plays a genuine, enterprise-grade role:</p>
+
+<table>
+  <thead>
+    <tr><th>Course Topic</th><th>Exact File / Implementation</th><th>How to Explain It Clearly</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>Solution Management</strong></td><td><code>solution.json</code> (v1.0.0)</td><td>Bundles 2 Processes, 1 UiPath App, 2 Orchestrator Queues (Unique Reference enabled), Storage Bucket, environment-scoped Assets/Credentials, and embedded Test Set as one deployable unit across Dev → UAT → Prod.</td></tr>
+    <tr><td><strong>Coded Workflows (C#) &amp; LINQ / Lambda</strong></td><td><code>DatasetReconciliationService.cs</code><br><code>SettlementCalculationEngine.cs</code></td><td>Replaces 200-activity XAML <code>For Each Row</code> loops with crisp C# LINQ (<code>.Where()</code>, <code>.Join()</code>, <code>.GroupBy()</code>, <code>.Sum()</code>, <code>.Select()</code>) across 4 operational tables + Lambda expression tuple arrays for 6-tier duty slabs.</td></tr>
+    <tr><td><strong>LINQ-to-XML (SOAP Mutation)</strong></td><td><code>CoreLedgerXmlBuilder.cs</code></td><td>Uses <code>System.Xml.Linq.XDocument</code> to increment <code>&lt;VERNO&gt;</code> &amp; <code>&lt;LATEVNSEQNO&gt;</code>, strip audit/warning tags, drop <code>&lt;OINT&gt;/&lt;PINT&gt;</code> in Profit-Sharing mode, and inject <code>&lt;Split-Detail&gt;</code> nodes cleanly without fragile regex string hacks.</td></tr>
+    <tr><td><strong>WebDriver Protocol</strong></td><td><code>DG_Dispatcher_WebDriver</code></td><td>Uses Modern <code>Use Application/Browser</code> with <code>WebDriverMode = Headless</code> (W3C WebDriver, zero browser extensions) for high-density unattended background scraping on GPO-locked VMs.</td></tr>
+    <tr><td><strong>AI Computer Vision (CV)</strong></td><td><code>Step2_LegacyTerminal_CV</code> + Scanned PDF Fallback</td><td>Uses <code>CV Screen Scope</code> + <code>CV Click</code> on the pixel-only HTML5 <code>&lt;canvas&gt;</code> terminal (<code>/sandbox/legacy-terminal</code>) and <code>CV Extract Table</code> fallback for rasterized FX PDFs (routing &lt;90% confidence to human review).</td></tr>
+    <tr><td><strong>Testing &amp; UiPath Test Explorer</strong></td><td><code>SettlementEngineCodedTests.cs</code> + Mocked Saga Tests</td><td>Runs C# coded unit tests (multi-year duty, code <code>99</code>, <code>YY04</code> padding, quarterly dates, negative rebate, XML mutation) + Mocked Workflow tests (<code>CL-CLOSED-97</code> auto-reopen, Partial-Commit Step 1 skip, 0-retry lockout) offline in &lt;2 seconds.</td></tr>
+    <tr><td><strong>UiPath Apps</strong></td><td><code>DocuGate_Desk_Express</code> (<code>app_blueprint.json</code>)</td><td>Lightweight attended frontline launcher bound to Orchestrator Queues, Processes &amp; Storage Buckets (Run Mode selector + FX PDF upload) replacing ugly Studio input popups without duplicating React's heavy Workbench.</td></tr>
+    <tr><td><strong>UiPath Autopilot</strong></td><td><code>README_ENGINEERING_AND_AUTOPILOT.md</code></td><td>Auditable SDLC log documenting Autopilot for Developers (scaffolding LINQ joins &amp; XML builders) and Autopilot for Testers (generating 20 boundary-value test rows from PDD rules) using 100% synthetic specs only.</td></tr>
+  </tbody>
+</table>
+
+<!-- ==================== CHAPTER 9 ==================== -->
+<div class="page-break"></div>
+<h2><span class="ch-num">09.</span>n8n Event Orchestration (Official Production Standards)</h2>
+<p>Located in <code>n8n/workflows/</code>, DocuGate's n8n layer strictly follows official n8n production architecture rules — eliminating webhook ping-pong, hardcoded tokens, and silent failures:</p>
+<ul>
+  <li><strong><code>01_dispatch_approved_case_to_uipath.json</code>:</strong> Triggered via authenticated one-way webhook from Django after Checker Approval → validates required JSON keys using a <strong>Set-IIFE Schema Validator</strong> (returning clean <code>400 validation_error</code> on bad caller input) → calls UiPath Orchestrator <code>AddQueueItem</code> using encrypted <strong>OAuth2 Credential</strong> with <code>retryOnFail: true (maxTries: 3, waitBetweenTries: 5000)</code> and <code>onError: "continueErrorOutput"</code> → returns <code>202 Accepted</code> on success or structured <code>502/504</code> on upstream error.</li>
+  <li><strong><code>02_batch_notify_and_sla_alerts.json</code>:</strong> Runs on an hourly Schedule Trigger, authenticates via encrypted <code>X-API-Key</code> Header Credential, computes SLA age using Luxon <code>DateTime.now().diff(...)</code>, flags cases stuck &gt; 2 hours in <code>PENDING_CHECKER_APPROVAL</code>, and persists 5-item in-house settlement batches in crash-safe storage instead of bot RAM.</li>
+  <li><strong><code>03_handle_global_errors.json</code>:</strong> Configured as the workflow-level <code>errorWorkflow</code> (<code>Error Trigger</code>) on all unattended workflows — sanitizes failure metadata (never leaking auth headers or PII) and alerts operations immediately so zero failures go silent.</li>
+</ul>
+
+<!-- ==================== CHAPTER 10 ==================== -->
+<h2><span class="ch-num">10.</span>Quality Engineering: Selenium POM, Allure Report &amp; CI/CD</h2>
+<p>Selenium (<code>selenium/</code>) serves strictly as the <strong>independent Browser Quality Engineering suite</strong> using Python, Pytest, Page Object Model (<code>pages/base_page.py</code>, <code>pages/app_pages.py</code>), strict explicit <code>WebDriverWait</code> (zero flaky <code>time.sleep()</code>), and <strong>Allure Report</strong> (<code>allure-pytest</code>).</p>
+
+<ul>
+  <li><strong>Rich Allure Telemetry:</strong> Every test is tagged with <code>@allure.epic</code>, <code>@allure.feature</code>, <code>@allure.story</code>, <code>@allure.severity</code>, and granular <code>@allure.step</code> blocks. The <code>pytest_runtest_makereport</code> hook in <code>conftest.py</code> automatically attaches full-page PNG screenshots, failing URLs, and Chrome browser console logs directly into the Allure Report on any failure.</li>
+  <li><strong>Automated CI/CD Security Gates (<code>.github/workflows/ci.yml</code>):</strong> Every push/PR runs 3 jobs: (1) Backend 19-point Security Pytest + <code>pip-audit</code>, (2) Frontend TypeScript build + <code>npm audit</code> + <code>check-no-sourcemaps</code>, and (3) Headless Chrome Selenium E2E uploading <code>docugate-allure-results</code>.</li>
+</ul>
+
+<h3>Actual Verified Build, Security &amp; Test Scorecard (Executed Locally)</h3>
+<table>
+  <thead>
+    <tr><th>Verification Suite</th><th>Command / Tool</th><th>Result</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Backend 19-Point Security &amp; Workflow Suite</td><td><code>pytest -v</code> (Django + DRF)</td><td><strong>14 / 14 PASSED</strong> (3.76s)</td></tr>
+    <tr><td>Python Dependency Vulnerability Audit</td><td><code>pip-audit -r backend/requirements.txt</code></td><td><strong>0 vulnerabilities found</strong></td></tr>
+    <tr><td>Frontend Dependency Vulnerability Audit</td><td><code>npm audit</code> (after upgrading Vite 8 &amp; Router 7)</td><td><strong>0 vulnerabilities found</strong></td></tr>
+    <tr><td>Frontend TypeScript &amp; Production Build</td><td><code>npm run build &amp;&amp; npm run check-no-sourcemaps</code></td><td><strong>Built in 90ms · 0 <code>.map</code> files</strong></td></tr>
+    <tr><td>Live Headless Chrome Selenium + Allure E2E</td><td><code>run_e2e_allure.ps1</code> (Django + Vite + Chrome)</td><td><strong>2 / 2 FULL E2E SUITES PASSED</strong> (17.04s)</td></tr>
+  </tbody>
+</table>
+
+<!-- ==================== CHAPTER 11 ==================== -->
+<div class="page-break"></div>
+<h2><span class="ch-num">11.</span>Codebase Map, Local Runbook &amp; 7-Minute Live Demo Script</h2>
+
+<pre>docugate/
+├── backend/                     # Django 6 + DRF + PostgreSQL RLS + 19 Security Controls
+│   ├── config/settings.py       # Argon2, CORS, HttpOnly JWT, Throttles, Distinct Secrets
+│   ├── apps/governance/         # Auth, MFA, Lockout, RLS migration, SSRF, HMAC, Validators
+│   ├── apps/cases/              # SettlementCase, Calculator, Four-Eyes, Magic-Byte Upload
+│   ├── apps/automation/         # Atomic 4-Step Saga, Redacted XML Logs, HMAC Webhooks
+│   ├── apps/dms_adapter/        # Vendor-neutral Pluggable VaultDMS Adapter
+│   ├── apps/sandbox/            # Toggleable Synthetic Intake, SOAP, Canvas, RegClear, DMS
+│   └── tests/                   # 14 automated security &amp; workflow tests (100% passing)
+├── frontend/                    # Minimalist React 18 + TS + Vite (sourcemap: false)
+├── uipath/DocuGate.Automation.Solution/  # Solution JSON, C# LINQ/XML, CV, Tests, App
+├── n8n/workflows/               # 3 official-standard sanitized workflow JSONs + README
+├── selenium/                    # Python POM + Allure Report suite (allure-results/)
+├── synthetic_data/              # Synthetic Excel &amp; PDF generator + generated output/
+├── infra/                       # Hardened Docker Compose (Postgres 16 RLS, Nginx, n8n)
+├── .github/workflows/ci.yml     # CI: Security Tests, pip/npm audit, No-SourceMap, Allure
+├── docs/                        # PDD, SDD/ADRs, ROI Business Case, This Mentor Guide
+└── run_e2e_allure.ps1           # One-command live Django + Vite + Selenium Allure runner</pre>
+
+<h3>Quick Commands to Run Live on Your Laptop</h3>
+<pre># 1. Run the complete live Selenium + Allure E2E test suite in one command:
+powershell -ExecutionPolicy Bypass -File C:\Users\AhsanYasirSharar\.gemini\antigravity\scratch\cleargate\run_e2e_allure.ps1
+
+# 2. Open the interactive Allure Report dashboard:
+cd C:\Users\AhsanYasirSharar\.gemini\antigravity\scratch\cleargate\selenium
+allure serve allure-results
+
+# 3. Run DocuGate interactively for a live mentor demo (2 terminals):
+# Terminal A (Django):
+cd C:\Users\AhsanYasirSharar\.gemini\antigravity\scratch\cleargate\backend
+.\.venv\Scripts\python.exe manage.py runserver 127.0.0.1:8000
+
+# Terminal B (React):
+cd C:\Users\AhsanYasirSharar\.gemini\antigravity\scratch\cleargate\frontend
+npm run dev   # Open http://127.0.0.1:5173</pre>
+
+<h3>7-Minute Live Mentor Demo Script (Click-by-Click)</h3>
+<ol>
+  <li><strong>Min 0–1 (Business Framing &amp; Security Proof):</strong> Log in as <code>ns_maker</code> on <code>http://127.0.0.1:5173</code>. Open DevTools → Application → Local Storage to prove <strong>0 JWT tokens in <code>localStorage</code></strong> (all auth is in <code>HttpOnly</code> cookies!).</li>
+  <li><strong>Min 1–2.5 (Maker Workbench + Magic-Byte Upload + Diff):</strong> Click <strong>New Settlement Case</strong> → open Workbench → try uploading a fake renamed <code>.pdf</code> script to show the <strong>magic-byte rejection banner</strong> → edit yellow FX Rate &amp; SWIFT note → click <strong>Save &amp; Submit to Checker</strong> → point out the amber <strong>Four-Eyes Segregation of Duties</strong> banner disabling self-approval!</li>
+  <li><strong>Min 2.5–4 (Checker Diff Review + Saga Partial-Failure Recovery):</strong> Sign out, sign in as <code>ns_checker</code> → open the same case → show the highlighted <strong>Bot-vs-Maker Diff Table</strong> → click <strong>Approve</strong> → open <strong>Saga Trace</strong> → click <strong>Simulate Step 2 Failure</strong> → show the scrubbed <code>[REDACTED]</code> XML passwords → click <strong>Resume from Failed Step</strong> → complete Steps 2–4 cleanly with Step 1 skipped idempotently!</li>
+  <li><strong>Min 4–5 (Cross-Portal Verification &amp; AI Computer Vision Canvas):</strong> Click <strong>RegClear Portal</strong> (show receipt &amp; <code>YY04</code> zero-padded reference), <strong>VaultDMS Archive</strong> (show archived bundle &amp; composite uniqueness), and <strong>Legacy Canvas (CV)</strong> (click inside the HTML5 <code>&lt;canvas&gt;</code> button and inspect DevTools to prove there is zero DOM button!).</li>
+  <li><strong>Min 5–6 (Security Center):</strong> Sign in as <code>ns_admin</code> → open <strong>Security &amp; Audit</strong> → demonstrate live <strong>TOTP MFA setup</strong>, test <strong>SSRF blocking</strong> on <code>http://169.254.169.254/latest/meta-data/</code>, and show the CSV Audit Export.</li>
+  <li><strong>Min 6–7 (UiPath Solution, n8n &amp; Allure Report):</strong> Briefly walk through <code>DatasetReconciliationService.cs</code> (C# LINQ), <code>CoreLedgerXmlBuilder.cs</code> (LINQ-to-XML), <code>SettlementEngineCodedTests.cs</code> (UiPath Test Explorer), <code>01_dispatch_approved_case_to_uipath.json</code>, and open the <strong>Allure Report</strong> showing green steps &amp; attached screenshots!</li>
+</ol>
+
+<!-- ==================== CHAPTER 12 ==================== -->
+<div class="page-break"></div>
+<h2><span class="ch-num">12.</span>Mentor Viva &amp; Interview Q&amp;A Cheat Sheet (15 Tough Questions)</h2>
+<p>Practice these 15 concise, senior-level answers — they cover every question a CTO, Lead Automation Architect, or Security Engineer will ask:</p>
+
+<div class="qa">
+  <div class="qa-q">Q1: Why did you store JWTs in HttpOnly cookies instead of localStorage?</div>
+  <div class="qa-a">Any XSS script or compromised third-party JS library can instantly read <code>localStorage.getItem("token")</code> and steal a user's session. Storing Access/Refresh JWTs in <code>HttpOnly</code>, <code>SameSite=Lax</code>, <code>Secure</code> cookies makes them completely unreadable to JavaScript, while Django's CSRF token (<code>X-CSRFToken</code>) protects state-changing requests against cross-site request forgery.</div>
+</div>
+
+<div class="qa">
+  <div class="qa-q">Q2: You have BOTH Django queryset filtering AND PostgreSQL Row-Level Security (RLS). Isn't that redundant?</div>
+  <div class="qa-a">That is intentional <strong>defense-in-depth</strong>. Application-level scoping (<code>OrganizationScopedMixin</code>) is the primary layer, but if a future developer forgets a <code>.filter(organization=org)</code> on one query, PostgreSQL RLS (<code>0002_postgres_rls.py</code> + <code>TenantRLSMiddleware</code> setting <code>app.current_org_id</code>) guarantees at the database engine level that Tenant A can never read Tenant B's rows.</div>
+</div>
+
+<div class="qa">
+  <div class="qa-q">Q3: Why use BOTH UiPath WebDriver Protocol AND Selenium WebDriver? Don't they overlap?</div>
+  <div class="qa-a">No — they serve two completely different engineering roles. <strong>UiPath WebDriver Protocol (Headless)</strong> is our <em>RPA ingestion engine</em> running unattended background scraping inside Orchestrator without requiring Chrome extensions (ideal for GPO-locked enterprise VMs). <strong>Selenium (Python + Pytest POM + Allure)</strong> is our <em>independent Software QA regression suite</em> running in GitHub Actions CI to verify DocuGate's own web UI and security invariants.</div>
+</div>
+
+<div class="qa">
+  <div class="qa-q">Q4: Why did you build an HTML5 Canvas page for AI Computer Vision instead of using CV on normal HTML forms?</div>
+  <div class="qa-a">Using AI Computer Vision on normal HTML forms is an anti-pattern — standard selectors are faster and cheaper. In real banking/enterprise environments, CV earns its place on Citrix/VDI virtual desktops, legacy Java/Oracle applets, or rasterized scanned PDFs where no DOM exists. Our <code>/sandbox/legacy-terminal</code> draws the <code>ACCEPT OVERRIDE</code> button strictly as canvas pixels so CV is genuinely required and demonstrably justified.</div>
+</div>
+
+<div class="qa">
+  <div class="qa-q">Q5: What happens if Step 1 (CoreLedger Liquidation) succeeds, and Step 2 crashes due to a network timeout?</div>
+  <div class="qa-a">Every case tracks 4 <code>SagaExecutionStep</code> records with unique <code>idempotency_key</code> values (<code>{correlation_id}:{step_name}</code>). When Step 2 fails, the case enters <code>PARTIAL_FAILURE</code>. When a supervisor clicks <strong>Resume from Failed Step</strong>, DocuGate dispatches <code>resume_from_step=2</code>; the Performer checks step statuses, skips Step 1 (already <code>DONE</code>), and executes only Steps 2 → 3 → 4 — eliminating double-liquidation risk.</div>
+</div>
+
+<div class="qa">
+  <div class="qa-q">Q6: Why did you set <code>maxRetries = 0</code> on the Regulatory Clearing queue when other queues retry 2–3 times?</div>
+  <div class="qa-a">Many regulatory portals lock an account for 20+ minutes after 3 failed login attempts. Automatic retries on credential failure would cause a self-inflicted outage across the entire branch! Zero-retry + instant admin alerting is a real enterprise RPA resilience pattern.</div>
+</div>
+
+<div class="qa">
+  <div class="qa-q">Q7: Why use C# Coded Workflows + LINQ instead of standard UiPath XAML activities?</div>
+  <div class="qa-a">Joining 4 operational datasets, computing 6-tier multi-year duty slabs, and mutating SOAP XML payloads in XAML creates hundreds of fragile nested activities that are painful to code-review and unit test. In C# Coded Workflows (<code>DatasetReconciliationService.cs</code>, <code>CoreLedgerXmlBuilder.cs</code>), we get exact <code>decimal</code> precision, strong typing, milliseconds execution, clean Git diffs, and sub-2-second offline unit testing in <strong>UiPath Test Explorer</strong>.</div>
+</div>
+
+<div class="qa">
+  <div class="qa-q">Q8: Why have BOTH a React Control Plane AND a UiPath App?</div>
+  <div class="qa-a">They serve different personas without duplicating logic. The <strong>React Control Plane</strong> is the full enterprise system of record (Maker-Checker diff workbench, Master Rules, Saga recovery, Audit packs). <strong>UiPath App (<code>DocuGate_Desk_Express</code>)</strong> is a lightweight attended frontline launcher bound directly to Orchestrator Processes, Queues, and Storage Buckets — replacing ugly Studio Input Dialog popups for operators who just want to pick a run mode or drop an ad-hoc FX PDF.</div>
+</div>
+
+<div class="qa">
+  <div class="qa-q">Q9: How do you prevent webhook spoofing and replay attacks between Django and n8n?</div>
+  <div class="qa-a">Every webhook payload is signed with <code>HMAC-SHA256(secret, "{timestamp}.{raw_body}")</code> in <code>X-DocuGate-Signature</code> alongside <code>X-DocuGate-Timestamp</code>. The receiver validates both via constant-time <code>hmac.compare_digest()</code> and rejects any timestamp older than 300 seconds — stopping both tampering and captured-packet replays.</div>
+</div>
+
+<div class="qa">
+  <div class="qa-q">Q10: How does your file upload validator stop a hacker from renaming a malicious script to <code>invoice.pdf</code>?</div>
+  <div class="qa-a"><code>validate_uploaded_file()</code> never trusts the filename or browser MIME header. It reads the real binary magic bytes from disk/stream (<code>%PDF-</code>, PNG, JPEG, ZIP/XLSX), enforces &le; 10 MB, blocks path traversal (<code>../</code>), renames stored files to random UUIDs outside static roots, deduplicates by SHA-256, and serves downloads only through an authenticated endpoint with <code>Content-Disposition: attachment</code> and <code>X-Content-Type-Options: nosniff</code>.</div>
+</div>
+
+<div class="qa">
+  <div class="qa-q">Q11: What is SSRF and how does DocuGate prevent it?</div>
+  <div class="qa-a">Server-Side Request Forgery tricks a backend into making HTTP calls to internal services or cloud metadata endpoints (like AWS/GCP <code>http://169.254.169.254/latest/meta-data/</code>). Before any outbound webhook or DMS connector call, <code>governance/ssrf.py</code> enforces HTTP(S), resolves DNS, blocks all loopback/RFC1918 private/link-local/metadata IP ranges, and disables unsafe redirects.</div>
+</div>
+
+<div class="qa">
+  <div class="qa-q">Q12: How does your Four-Eyes Segregation of Duties hold up if an Admin tries to approve their own case?</div>
+  <div class="qa-a">Unconditionally. The React UI disables the button for UX, AND the Django view enforces <code>if case.maker_id == request.user.id: return 403 FOUR_EYES_VIOLATION</code> — even for <code>ORG_ADMIN</code>. Every blocked attempt is also written to the immutable <code>AuditEvent</code> table.</div>
+</div>
+
+<div class="qa">
+  <div class="qa-q">Q13: How can DocuGate integrate with a real company DMS without rewriting the app?</div>
+  <div class="qa-a">Through the Pluggable Adapter Pattern in <code>apps/dms_adapter/adapters.py</code>. All business logic calls the abstract <code>DmsAdapterBase</code> interface. Connecting to Paperless-ngx, Alfresco, SharePoint, or any internal REST DMS requires writing a single small adapter subclass and updating <code>VAULT_DMS_BASE_URL</code> in <code>.env</code>.</div>
+</div>
+
+<div class="qa">
+  <div class="qa-q">Q14: What did you improve over your original DocuFlow design?</div>
+  <div class="qa-a">Six major architectural upgrades: (1) eliminated Django ↔ n8n webhook ping-pong, (2) cut 28 bloated/overlapping models down to 14 clean models across 4 apps, (3) replaced irrelevant Stripe billing with enterprise org quotas &amp; Four-Eyes governance, (4) upgraded the "dumb uploader bot" into a full C# LINQ + LINQ-to-XML + AI CV + Headless WebDriver + Test Explorer UiPath Solution, (5) added 19 production OWASP security controls, and (6) added formal PDD, SDD/ADRs, and ROI documentation.</div>
+</div>
+
+<div class="qa">
+  <div class="qa-q">Q15: How would you scale DocuGate from 200 cases/day to 10,000 cases/day in production?</div>
+  <div class="qa-a">Because the architecture is already decoupled: (1) run Django behind Gunicorn/Uvicorn autoscaling workers with PostgreSQL connection pooling (PgBouncer) and read replicas, (2) move outbound webhook dispatch &amp; PDF OCR to Celery/Redis workers, (3) scale UiPath horizontally by adding unattended robot licenses consuming from the same <code>DG_Settlements_Primary</code> queue (safe because every transaction uses unique <code>CASE-{correlation_id}</code> references and atomic Saga step keys), and (4) serve React static assets via CDN with strict CSP headers.</div>
+</div>
+
+</body>
+</html>
