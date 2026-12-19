@@ -1,31 +1,28 @@
-# Secrets & environment
-.env
-*.key
-*.pem
-credentials/
-
-# Python / Django / Selenium
+# Python
 __pycache__/
-*.pyc
+*.py[cod]
 .venv/
 venv/
-.pytest_cache/
-selenium/reports/
 *.sqlite3
+media/
+.pytest_cache/
+.coverage
 
 # Frontend
 frontend/node_modules/
 frontend/dist/
+frontend/.env.local
 
-# UiPath local build & temp files
+# Secrets & local configs
+.env
+*.pem
+*.key
+
+# Reports & synthetic generated files
+selenium/allure-results/
+selenium/allure-report/
+selenium/screenshots/
+synthetic_data/output/
+uipath/**/bin/
+uipath/**/obj/
 uipath/**/.local/
-uipath/**/.settings/
-uipath/**/.screenshots/
-uipath/**/Exceptions_Screenshots/
-*.nupkg
-
-# Real/temp documents (never commit confidential files)
-inbox/
-temp/
-mock-dms/uploads/
-mock-dms/*.db
